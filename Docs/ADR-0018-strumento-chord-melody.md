@@ -207,8 +207,10 @@ Scostamenti dal testo sopra, decisi in attuazione:
 - Esiti musicali da sentire: la linea `tones` tende a muoversi fra note vicine (Do–Re–Do); le tre
   voci usano anche forme con il basso sulla 5ª corda dove il capitolo usa la 6ª (stessa nota guida).
 
-Restano: rilascio 1b (punto 11); lato volume (capitolo 11, rimandi dal capitolo 6, test dei link,
-note di rilascio dei volumi).
+Restano: rilascio 1b (punto 11). Il lato volume per il rilascio 1a è attuato il 17 dicembre 2026
+in Appunti di Pratica (sezione «Chord melody» del capitolo 11 con dieci esercizi pronti, rimandi
+dal capitolo 6 e dal percorso Joe Pass, test dei link e di coerenza delle forme `cm-*`); con il
+rilascio 1b andranno aggiunti gli esercizi su diminuiti e arrangiamento.
 
 ## Alternative scartate
 
