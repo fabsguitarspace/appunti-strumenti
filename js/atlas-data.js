@@ -3,13 +3,15 @@
  * Generato da appunti-pratica/scripts/export_atlas_data.py (ADR 0008 di Pratica, ADR 0019):
  * non modificare a mano. Note: [corda (1 = Mi acuto), tasto, semitoni dalla tonica, tipo];
  * tipo: root (fondamentale), core (portante o nota guida), other, passing (nota aggiunta).
+ * Scale (ADR 0021): accordo di riferimento della scheda, `chordRoot` (grado della formula) più
+ * `chord` (sigla senza fondamentale), gradi portanti `core` e note aggiunte `passing`.
  */
 (function (root) {
   'use strict';
 
   const AtlasData = {
     scale: {
-      "maggiore": {"source": "maggiore", "formula": ["1", "2", "3", "4", "5", "6", "7"], "paths": [
+      "maggiore": {"source": "maggiore", "formula": ["1", "2", "3", "4", "5", "6", "7"], "chord": "maj7", "chordRoot": "1", "core": ["1", "3", "5", "7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 12, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [3, 4, 11, "core"], [3, 5, 12, "root"]]},
@@ -24,7 +26,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
       ]},
-      "dominante": {"source": "misolidia", "formula": ["1", "2", "3", "4", "5", "6", "b7"], "paths": [
+      "dominante": {"source": "misolidia", "formula": ["1", "2", "3", "4", "5", "6", "b7"], "chord": "7", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 12, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -39,7 +41,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "dorica": {"source": "dorica", "formula": ["1", "2", "b3", "4", "5", "6", "b7"], "paths": [
+      "dorica": {"source": "dorica", "formula": ["1", "2", "b3", "4", "5", "6", "b7"], "chord": "m7", "chordRoot": "1", "core": ["1", "b3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -54,7 +56,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "locria": {"source": "locria", "formula": ["1", "b2", "b3", "4", "b5", "b6", "b7"], "paths": [
+      "locria": {"source": "locria", "formula": ["1", "b2", "b3", "4", "b5", "b6", "b7"], "chord": "m7♭5", "chordRoot": "1", "core": ["1", "b3", "b5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 4, 6, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -69,7 +71,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "locria-con-seconda-naturale": {"source": "locria-n2", "formula": ["1", "2", "b3", "4", "b5", "b6", "b7"], "paths": [
+      "locria-con-seconda-naturale": {"source": "locria-n2", "formula": ["1", "2", "b3", "4", "b5", "b6", "b7"], "chord": "m7♭5", "chordRoot": "1", "core": ["1", "b3", "b5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 4, 6, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -84,7 +86,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "diminuita-tono-semitono": {"source": "diminuita-ts", "formula": ["1", "2", "b3", "4", "b5", "b6", "bb7", "7"], "paths": [
+      "diminuita-tono-semitono": {"source": "diminuita-ts", "formula": ["1", "2", "b3", "4", "b5", "b6", "bb7", "7"], "chord": "dim7", "chordRoot": "1", "core": ["1", "b3", "b5", "bb7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [5, 11, 8, "other"], [4, 7, 9, "core"], [4, 9, 11, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [4, 6, 8, "other"], [4, 7, 9, "core"], [4, 9, 11, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 4, 6, "core"], [4, 6, 8, "other"], [4, 7, 9, "core"], [3, 4, 11, "other"], [3, 5, 12, "root"]]},
@@ -99,7 +101,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 5, 9, "core"], [1, 7, 11, "other"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 4, 8, "other"], [1, 5, 9, "core"], [1, 7, 11, "other"], [1, 8, 12, "root"]]},
       ]},
-      "lidia": {"source": "lidia", "formula": ["1", "2", "3", "#4", "5", "6", "7"], "paths": [
+      "lidia": {"source": "lidia", "formula": ["1", "2", "3", "#4", "5", "6", "7"], "chord": "maj7(♯11)", "chordRoot": "1", "core": ["1", "3", "5", "7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 9, 6, "other"], [5, 10, 7, "core"], [5, 12, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [3, 4, 11, "core"], [3, 5, 12, "root"]]},
@@ -114,7 +116,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
       ]},
-      "lidia-aumentata": {"source": "lidia-aumentata", "formula": ["1", "2", "3", "#4", "#5", "6", "7"], "paths": [
+      "lidia-aumentata": {"source": "lidia-aumentata", "formula": ["1", "2", "3", "#4", "#5", "6", "7"], "chord": "maj7(♯5)", "chordRoot": "1", "core": ["1", "3", "#5", "7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 9, 6, "other"], [5, 11, 8, "core"], [5, 12, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [4, 6, 8, "core"], [4, 7, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 6, 8, "core"], [4, 7, 9, "other"], [3, 4, 11, "core"], [3, 5, 12, "root"]]},
@@ -129,7 +131,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [1, 4, 8, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 4, 8, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
       ]},
-      "diminuita-semitono-tono": {"source": "diminuita-st", "formula": ["1", "b2", "#2", "3", "#4", "5", "6", "b7"], "paths": [
+      "diminuita-semitono-tono": {"source": "diminuita-st", "formula": ["1", "b2", "#2", "3", "#4", "5", "6", "b7"], "chord": "7(♭9)", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 11, 3, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 6, 3, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 6, 3, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -144,7 +146,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [2, 4, 3, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [2, 8, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 4, 3, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "misolidia-b6": {"source": "misolidia-b6", "formula": ["1", "2", "3", "4", "5", "b6", "b7"], "paths": [
+      "misolidia-b6": {"source": "misolidia-b6", "formula": ["1", "2", "3", "4", "5", "b6", "b7"], "chord": "7(♭13)", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -159,7 +161,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "alterata": {"source": "alterata", "formula": ["1", "b2", "#2", "3", "b5", "b6", "b7"], "paths": [
+      "alterata": {"source": "alterata", "formula": ["1", "b2", "#2", "3", "b5", "b6", "b7"], "chord": "7alt", "chordRoot": "1", "core": ["1", "3", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 11, 3, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 6, 3, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 6, 3, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -174,7 +176,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [2, 4, 3, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 4, 3, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "frigia-dominante": {"source": "frigia-dominante", "formula": ["1", "b2", "3", "4", "5", "b6", "b7"], "paths": [
+      "frigia-dominante": {"source": "frigia-dominante", "formula": ["1", "b2", "3", "4", "5", "b6", "b7"], "chord": "7(♭9)", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -189,7 +191,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "lidia-dominante": {"source": "lidia-dominante", "formula": ["1", "2", "3", "#4", "5", "6", "b7"], "paths": [
+      "lidia-dominante": {"source": "lidia-dominante", "formula": ["1", "2", "3", "#4", "5", "6", "b7"], "chord": "7(♯11)", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 9, 6, "other"], [5, 10, 7, "core"], [5, 12, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -204,7 +206,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "toni-interi": {"source": "toni-interi", "formula": ["1", "2", "3", "#4", "#5", "b7"], "paths": [
+      "toni-interi": {"source": "toni-interi", "formula": ["1", "2", "3", "#4", "#5", "b7"], "chord": "7(♯5)", "chordRoot": "1", "core": ["1", "3", "#5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 9, 6, "other"], [5, 11, 8, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 9, 6, "other"], [4, 6, 8, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 4, 6, "other"], [4, 6, 8, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -219,7 +221,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 7, 6, "other"], [1, 4, 8, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 2, 6, "other"], [1, 4, 8, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "minore-melodica": {"source": "minore-melodica", "formula": ["1", "2", "b3", "4", "5", "6", "7"], "paths": [
+      "minore-melodica": {"source": "minore-melodica", "formula": ["1", "2", "b3", "4", "5", "6", "7"], "chord": "m(maj7)", "chordRoot": "1", "core": ["1", "b3", "5", "7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 9, 11, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [3, 4, 11, "core"], [3, 5, 12, "root"]]},
@@ -234,7 +236,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 7, 11, "core"], [1, 8, 12, "root"]]},
       ]},
-      "minore-naturale": {"source": "minore-naturale", "formula": ["1", "2", "b3", "4", "5", "b6", "b7"], "paths": [
+      "minore-naturale": {"source": "minore-naturale", "formula": ["1", "2", "b3", "4", "5", "b6", "b7"], "chord": "m7(♭6)", "chordRoot": "1", "core": ["1", "b3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 11, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -249,7 +251,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "frigia": {"source": "frigia", "formula": ["1", "b2", "b3", "4", "5", "b6", "b7"], "paths": [
+      "frigia": {"source": "frigia", "formula": ["1", "b2", "b3", "4", "5", "b6", "b7"], "chord": "sus4(♭9)", "chordRoot": "1", "core": ["1", "4", "5"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 11, 3, "other"], [5, 8, 5, "core"], [5, 10, 7, "core"], [5, 11, 8, "other"], [4, 8, 10, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 6, 3, "other"], [5, 8, 5, "core"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "other"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 6, 3, "other"], [5, 8, 5, "core"], [4, 5, 7, "core"], [4, 6, 8, "other"], [4, 8, 10, "other"], [3, 5, 12, "root"]]},
@@ -264,7 +266,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [2, 4, 3, "other"], [2, 6, 5, "core"], [2, 8, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "other"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 4, 3, "other"], [2, 6, 5, "core"], [1, 3, 7, "core"], [1, 4, 8, "other"], [1, 6, 10, "other"], [1, 8, 12, "root"]]},
       ]},
-      "dorica-b2": {"source": "dorica-b2", "formula": ["1", "b2", "b3", "4", "5", "6", "b7"], "paths": [
+      "dorica-b2": {"source": "dorica-b2", "formula": ["1", "b2", "b3", "4", "5", "6", "b7"], "chord": "13(♭9)sus4", "chordRoot": "1", "core": ["1", "4", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [6, 11, 3, "other"], [5, 8, 5, "core"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 9, 1, "other"], [5, 6, 3, "other"], [5, 8, 5, "core"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 4, 1, "other"], [5, 6, 3, "other"], [5, 8, 5, "core"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -279,7 +281,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 6, 1, "other"], [3, 8, 3, "other"], [2, 6, 5, "core"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "other"], [2, 4, 3, "other"], [2, 6, 5, "core"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-maggiore": {"source": "pentatonica-maggiore", "formula": ["1", "2", "3", "5", "6"], "paths": [
+      "pentatonica-maggiore": {"source": "pentatonica-maggiore", "formula": ["1", "2", "3", "5", "6"], "chord": "6", "chordRoot": "1", "core": ["1", "3", "5", "6"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 10, 7, "core"], [4, 7, 9, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 5, 7, "core"], [4, 7, 9, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 5, 2, "other"], [4, 2, 4, "core"], [4, 5, 7, "core"], [3, 2, 9, "core"], [3, 5, 12, "root"]]},
@@ -290,7 +292,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 8, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 3, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-minore": {"source": "pentatonica-minore", "formula": ["1", "b3", "4", "5", "b7"], "paths": [
+      "pentatonica-minore": {"source": "pentatonica-minore", "formula": ["1", "b3", "4", "5", "b7"], "chord": "m7", "chordRoot": "1", "core": ["1", "b3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 6, 3, "core"], [4, 3, 5, "other"], [4, 5, 7, "core"], [3, 3, 10, "core"], [3, 5, 12, "root"]]},
@@ -301,7 +303,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-minore-6": {"source": "pentatonica-minore-6", "formula": ["1", "b3", "4", "5", "6"], "paths": [
+      "pentatonica-minore-6": {"source": "pentatonica-minore-6", "formula": ["1", "b3", "4", "5", "6"], "chord": "m6", "chordRoot": "1", "core": ["1", "b3", "5", "6"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 6, 3, "core"], [4, 3, 5, "other"], [4, 5, 7, "core"], [3, 2, 9, "core"], [3, 5, 12, "root"]]},
@@ -312,7 +314,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-dominante": {"source": "pentatonica-dominante", "formula": ["1", "2", "3", "5", "b7"], "paths": [
+      "pentatonica-dominante": {"source": "pentatonica-dominante", "formula": ["1", "2", "3", "5", "b7"], "chord": "7", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 10, 7, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [4, 5, 7, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 5, 2, "other"], [4, 2, 4, "core"], [4, 5, 7, "core"], [3, 3, 10, "core"], [3, 5, 12, "root"]]},
@@ -323,7 +325,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 8, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [1, 3, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-minore-7b5": {"source": "pentatonica-minore-7b5", "formula": ["1", "b3", "4", "b5", "b7"], "paths": [
+      "pentatonica-minore-7b5": {"source": "pentatonica-minore-7b5", "formula": ["1", "b3", "4", "b5", "b7"], "chord": "m7♭5", "chordRoot": "1", "core": ["1", "b3", "b5", "b7"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 6, 3, "core"], [4, 3, 5, "other"], [4, 4, 6, "core"], [3, 3, 10, "core"], [3, 5, 12, "root"]]},
@@ -334,7 +336,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "pentatonica-maggiore-b2": {"source": "pentatonica-maggiore-b2", "formula": ["1", "b2", "3", "5", "6"], "paths": [
+      "pentatonica-maggiore-b2": {"source": "pentatonica-maggiore-b2", "formula": ["1", "b2", "3", "5", "6"], "chord": "7(♯9)", "chordRoot": "6", "core": ["b2", "3", "5", "6"], "passing": [], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 9, 1, "core"], [5, 7, 4, "core"], [5, 10, 7, "core"], [4, 7, 9, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 4, 1, "core"], [5, 7, 4, "core"], [4, 5, 7, "core"], [4, 7, 9, "core"], [3, 5, 12, "root"]]},
         {"string": 5, "n": 1, "notes": [[5, 3, 0, "root"], [5, 4, 1, "core"], [4, 2, 4, "core"], [4, 5, 7, "core"], [3, 2, 9, "core"], [3, 5, 12, "root"]]},
@@ -345,7 +347,7 @@
         {"string": 3, "n": 2, "notes": [[3, 5, 0, "root"], [3, 6, 1, "core"], [2, 5, 4, "core"], [2, 8, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 2, 1, "core"], [2, 5, 4, "core"], [1, 3, 7, "core"], [1, 5, 9, "core"], [1, 8, 12, "root"]]},
       ]},
-      "scala-blues": {"source": "blues", "formula": ["1", "b3", "4", "b5", "5", "b7"], "paths": [
+      "scala-blues": {"source": "blues", "formula": ["1", "b3", "4", "b5", "5", "b7"], "chord": "m7", "chordRoot": "1", "core": ["1", "b3", "5", "b7"], "passing": ["b5"], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "passing"], [5, 10, 7, "core"], [4, 8, 10, "core"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 9, 6, "passing"], [4, 5, 7, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 4, 6, "passing"], [4, 5, 7, "core"], [4, 8, 10, "core"], [3, 5, 12, "root"]]},
@@ -360,7 +362,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 8, 3, "core"], [2, 6, 5, "other"], [2, 7, 6, "passing"], [1, 3, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 2, 6, "passing"], [1, 3, 7, "core"], [1, 6, 10, "core"], [1, 8, 12, "root"]]},
       ]},
-      "bebop-di-dominante": {"source": "bebop-dominante", "formula": ["1", "2", "3", "4", "5", "6", "b7", "7"], "paths": [
+      "bebop-di-dominante": {"source": "bebop-dominante", "formula": ["1", "2", "3", "4", "5", "6", "b7", "7"], "chord": "7", "chordRoot": "1", "core": ["1", "3", "5", "b7"], "passing": ["7"], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 12, 9, "other"], [4, 8, 10, "core"], [4, 9, 11, "passing"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 9, 11, "passing"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 4, 11, "passing"], [3, 5, 12, "root"]]},
@@ -375,7 +377,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 7, 11, "passing"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 7, 11, "passing"], [1, 8, 12, "root"]]},
       ]},
-      "bebop-maggiore": {"source": "bebop-maggiore", "formula": ["1", "2", "3", "4", "5", "#5", "6", "7"], "paths": [
+      "bebop-maggiore": {"source": "bebop-maggiore", "formula": ["1", "2", "3", "4", "5", "#5", "6", "7"], "chord": "6", "chordRoot": "1", "core": ["1", "3", "5", "6"], "passing": ["#5"], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 12, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [5, 11, 8, "passing"], [5, 12, 9, "core"], [4, 9, 11, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 6, 8, "passing"], [4, 7, 9, "core"], [4, 9, 11, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 7, 4, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 6, 8, "passing"], [4, 7, 9, "core"], [3, 4, 11, "other"], [3, 5, 12, "root"]]},
@@ -390,7 +392,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [3, 7, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [2, 8, 7, "core"], [1, 4, 8, "passing"], [1, 5, 9, "core"], [1, 7, 11, "other"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 5, 4, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 4, 8, "passing"], [1, 5, 9, "core"], [1, 7, 11, "other"], [1, 8, 12, "root"]]},
       ]},
-      "bebop-minore-dorica-con-settima-maggiore": {"source": "bebop-minore", "formula": ["1", "2", "b3", "4", "5", "6", "b7", "7"], "paths": [
+      "bebop-minore-dorica-con-settima-maggiore": {"source": "bebop-minore", "formula": ["1", "2", "b3", "4", "5", "6", "b7", "7"], "chord": "m7", "chordRoot": "1", "core": ["1", "b3", "5", "b7"], "passing": ["7"], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 9, 11, "passing"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [5, 10, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [4, 9, 11, "passing"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 8, 5, "other"], [4, 5, 7, "core"], [4, 7, 9, "other"], [4, 8, 10, "core"], [3, 4, 11, "passing"], [3, 5, 12, "root"]]},
@@ -405,7 +407,7 @@
         {"string": 3, "n": 3, "notes": [[3, 5, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 7, 11, "passing"], [1, 8, 12, "root"]]},
         {"string": 2, "n": 1, "notes": [[2, 1, 0, "root"], [2, 3, 2, "other"], [2, 4, 3, "core"], [2, 6, 5, "other"], [1, 3, 7, "core"], [1, 5, 9, "other"], [1, 6, 10, "core"], [1, 7, 11, "passing"], [1, 8, 12, "root"]]},
       ]},
-      "bebop-minore-dorica-con-terza-maggiore": {"source": "bebop-minore-3", "formula": ["1", "2", "b3", "3", "4", "5", "6", "b7"], "paths": [
+      "bebop-minore-dorica-con-terza-maggiore": {"source": "bebop-minore-3", "formula": ["1", "2", "b3", "3", "4", "5", "6", "b7"], "chord": "7", "chordRoot": "4", "core": ["1", "b3", "4", "6"], "passing": ["3"], "paths": [
         {"string": 6, "n": 1, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [6, 11, 3, "core"], [5, 7, 4, "passing"], [5, 8, 5, "core"], [5, 10, 7, "other"], [4, 7, 9, "core"], [4, 8, 10, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 2, "notes": [[6, 8, 0, "root"], [6, 10, 2, "other"], [5, 6, 3, "core"], [5, 7, 4, "passing"], [5, 8, 5, "core"], [5, 10, 7, "other"], [4, 7, 9, "core"], [4, 8, 10, "other"], [4, 10, 12, "root"]]},
         {"string": 6, "n": 3, "notes": [[6, 8, 0, "root"], [5, 5, 2, "other"], [5, 6, 3, "core"], [5, 7, 4, "passing"], [5, 8, 5, "core"], [4, 5, 7, "other"], [4, 7, 9, "core"], [4, 8, 10, "other"], [3, 5, 12, "root"]]},

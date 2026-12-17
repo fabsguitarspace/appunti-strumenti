@@ -45,29 +45,38 @@
     practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: true },
     view(scale, root) {
       const notes = T.spell(scale, root);
+      const entry = atlas[Link.slug(scale.name)];
       const noteLabels = notes.map((n) => T.noteToString(n, true));
       const degreeLabels = scale.degrees.map((d) => T.degreeToString(d, true));
       const inPosition = positional(scale);
       const intervalHint = hint(scale);
+      // Legenda e accordo di riferimento della scheda del volume (ADR 0021); null per le altre scale.
+      const kinds = G.degreeKinds(entry, T.semitones(scale));
+      const chord = G.referenceChord(entry, noteLabels);
+      const legend = kinds
+        ? `fondamentale in rosso, gradi portanti di ${chord} pieni, altri gradi vuoti${kinds.includes('passing') ? ', note aggiunte tratteggiate' : ''}.`
+        : 'tonica in rosso.';
       return {
         eyebrow: eyebrow(scale),
         sub: scale.aka && 'detta anche: ' + T.prettify(scale.aka),
         quizHint: 'Prova a ricostruire note e formula, poi controlla.',
         notesLabel: 'Note della scala',
         noteLabels, degreeLabels,
-        details: [['Formula', T.formula(scale, true)], ['Struttura', T.stepPattern(scale)], ['Note', notes.length]],
+        details: [['Formula', T.formula(scale, true)], ['Struttura', T.stepPattern(scale)], ['Note', notes.length],
+          ...(chord ? [['Accordo di riferimento', chord]] : [])],
+        kinds,
         semis: T.semitones(scale),
         patterns: inPosition
           ? G.positionPatterns(T.semitones(scale), T.pitchClass(root))
           : G.threeNpsPatterns(scale, T.pitchClass(root)),
-        atlas: G.atlasPaths(atlas[Link.slug(scale.name)], T.semitones(scale), T.pitchClass(root)),
+        atlas: G.atlasPaths(entry, T.semitones(scale), T.pitchClass(root)),
         atlasNote: 'Gli stessi percorsi di un\'ottava delle griglie di Appunti di Pratica, trasportati: fondamentale in rosso, gradi portanti pieni, altri gradi vuoti, note aggiunte tratteggiate. Ogni percorso sta nell\'ottava più bassa senza corde a vuoto.',
         patternScope: inPosition ? 'Diteggiatura in posizione' : 'Diteggiatura 3NPS',
         patternMeta: (pat) => `dal grado ${degreeLabels[pat.startDegree]} (${noteLabels[pat.startDegree]}) · tasti ${pat.minFret}–${pat.maxFret}`,
         sectionTitle: inPosition ? 'Diteggiature in posizione' : 'Diteggiature 3 note per corda',
         sectionNote: inPosition
-          ? 'Accordatura standard (EADGBE). Una diteggiatura entro cinque tasti per ogni nota di partenza sulla 6ª corda; tonica in rosso.'
-          : 'Accordatura standard (EADGBE). Una diteggiatura per ogni grado di partenza sulla 6ª corda; tonica in rosso.',
+          ? 'Accordatura standard (EADGBE). Una diteggiatura entro cinque tasti per ogni nota di partenza sulla 6ª corda; ' + legend
+          : 'Accordatura standard (EADGBE). Una diteggiatura per ogni grado di partenza sulla 6ª corda; ' + legend,
         plainTitle: `${T.noteToString(root)} ${scale.name}`,
         hint: (category) => intervalHint && category !== 'linear' && category !== 'rhythmic' ? intervalHint : null,
       };

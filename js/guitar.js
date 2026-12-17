@@ -135,7 +135,32 @@
     return out;
   }
 
-  const Guitar = { TUNING, STRING_NAMES, MAX_FRET, ATLAS_FRETS, threeNpsPatterns, positionPatterns, atlasPaths };
+  /**
+   * Legenda del volume per grado (ADR 0021): 'root' | 'core' | 'other' | 'passing', nell'ordine dei
+   * gradi della scala. Ricavata dai tipi delle note dei percorsi della scheda; null senza scheda.
+   */
+  function degreeKinds(entry, semis) {
+    if (!entry) return null;
+    const bySemi = new Map();
+    for (const p of entry.paths) for (const n of p.notes) if (!bySemi.has(mod(n[2], 12))) bySemi.set(mod(n[2], 12), n[3]);
+    return semis.map((s, i) => (i === 0 ? 'root' : bySemi.get(mod(s, 12)) || 'other'));
+  }
+
+  /**
+   * Sigla dell'accordo di riferimento della scheda (ADR 0021) nella tonalità scelta: la fondamentale
+   * è il grado `chordRoot` della formula, scritto come le note della scala; null senza scheda.
+   * @param noteLabels  nomi delle note della scala, nell'ordine dei gradi
+   */
+  function referenceChord(entry, noteLabels) {
+    if (!entry || !entry.chord) return null;
+    const i = entry.formula.indexOf(entry.chordRoot);
+    return i < 0 ? null : noteLabels[i] + entry.chord;
+  }
+
+  const Guitar = {
+    TUNING, STRING_NAMES, MAX_FRET, ATLAS_FRETS, threeNpsPatterns, positionPatterns, atlasPaths,
+    degreeKinds, referenceChord,
+  };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Guitar;
   else root.Guitar = Guitar;

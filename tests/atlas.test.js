@@ -102,3 +102,45 @@ test('livello B: pentatonica dominante in coda, diminuita tono-semitono con ♭�
   assert.deepEqual(T.semitones(dim), [0, 2, 3, 5, 6, 8, 9, 11]);
   assert.equal(T.spell(dim, T.note(0, 0)).map((n) => T.noteToString(n)).join(' '), 'C D Eb F Gb Ab Bbb B');
 });
+
+// ADR 0021, fase 1: legenda del volume in ogni ambito e accordo di riferimento.
+test('legenda per grado: uguale ai percorsi del volume in 12 tonalità; null senza scheda', () => {
+  for (const [id, e] of Object.entries(A.scale)) {
+    const sc = scales.get(id);
+    const semis = T.semitones(sc);
+    // La formula esportata ha gli stessi gradi, nello stesso ordine, della scala dello strumento.
+    assert.equal(e.formula.length, semis.length, id);
+    const kinds = G.degreeKinds(e, semis);
+    assert.equal(kinds[0], 'root', id);
+    for (let pc = 0; pc < 12; pc++) {
+      for (const p of G.atlasPaths(e, semis, pc)) {
+        for (const q of p.positions) assert.equal(kinds[q.degree], q.kind, `${id} ${pc} ${p.id}`);
+      }
+    }
+    // Pieni: i gradi portanti della scheda (più la fondamentale); tratteggiati: le note aggiunte.
+    const core = new Set(e.core.map((d) => mod(T.degreeSemitones(T.parseDegree(d)), 12)));
+    const passing = new Set(e.passing.map((d) => mod(T.degreeSemitones(T.parseDegree(d)), 12)));
+    semis.forEach((s, i) => {
+      if (i === 0) return;
+      assert.equal(kinds[i], passing.has(mod(s, 12)) ? 'passing' : core.has(mod(s, 12)) ? 'core' : 'other', `${id} grado ${i}`);
+    });
+  }
+  const withoutCard = T.catalog().filter((s) => !A.scale[L.slug(s.name)]);
+  assert.equal(withoutCard.length, 17);
+  for (const s of withoutCard) assert.equal(G.degreeKinds(A.scale[L.slug(s.name)], T.semitones(s)), null, s.name);
+});
+
+test('accordo di riferimento nella tonalità scelta', () => {
+  const chordIn = (id, root) => {
+    const names = T.spell(scales.get(id), root).map((n) => T.noteToString(n, true));
+    return G.referenceChord(A.scale[id], names);
+  };
+  assert.equal(chordIn('maggiore', T.note(0, 0)), 'Cmaj7');
+  assert.equal(chordIn('alterata', T.note(4, 0)), 'G7alt');
+  assert.equal(chordIn('pentatonica-maggiore-b2', T.note(0, 0)), 'A7(♯9)');
+  assert.equal(chordIn('pentatonica-maggiore-b2', T.note(6, -1)), 'G7(♯9)');
+  assert.equal(chordIn('bebop-minore-dorica-con-terza-maggiore', T.note(0, 0)), 'F7');
+  assert.equal(chordIn('frigia', T.note(2, 0)), 'Esus4(♭9)');
+  for (const [id, e] of Object.entries(A.scale)) assert.ok(chordIn(id, T.note(0, 0)), id);
+  assert.equal(G.referenceChord(undefined, ['C']), null);
+});

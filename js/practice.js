@@ -502,7 +502,7 @@
     }
     const labels = mounted.degreeLabels.map((_, d) => labelFor(d));
     const svg = Fretboard.render({ positions: all, minFret: lo, maxFret: hi }, labels,
-      'Percorso dell\'esercizio sulla tastiera', { fretFrom: lo, fretTo: hi, cellWidth: 36, path });
+      'Percorso dell\'esercizio sulla tastiera', { fretFrom: lo, fretTo: hi, cellWidth: 36, path, kinds: mounted.kinds });
     return h('section', { class: 'view view-neck' },
       h('h3', { class: 'view-title' }, 'Tastiera'),
       h('div', { class: 'neck-scroll', tabindex: 0, 'aria-label': 'Tastiera, scorrevole' }, svg));

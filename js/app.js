@@ -280,7 +280,7 @@
 
     head.append(
       h('ol', { class: 'notes', 'aria-label': v.notesLabel },
-        v.noteLabels.map((n, i) => h('li', { class: i === 0 ? 'is-root' : '' },
+        v.noteLabels.map((n, i) => h('li', { class: i === 0 ? 'is-root' : v.kinds ? 'is-' + v.kinds[i] : '' },
           h('span', { class: 'note-name' }, n),
           h('span', { class: 'note-degree' }, v.degreeLabels[i]),
         )),
@@ -308,7 +308,7 @@
               'aria-label': `Ascolta: ${caption}`,
               onclick: () => P.quickPlay(i),
             }, h('span', { class: 't-icon', 'aria-hidden': 'true' }))),
-          diagram(pat, labels, `${caption}, ${meta}`),
+          diagram(pat, labels, `${caption}, ${meta}`, { kinds: v.kinds }),
         )];
       }),
     );
@@ -360,7 +360,7 @@
     P.mount({
       key: `${p[K]}:${p.root.letter}:${p.root.accidental}`,
       item, root: p.root,
-      semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns, atlas: atlas || [],
+      semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns, atlas: atlas || [], kinds: v.kinds || null,
       degreeLabels: v.degreeLabels, noteLabels: v.noteLabels,
       rootPc: T.pitchClass(p.root),
       labelMode: state.dotLabel,

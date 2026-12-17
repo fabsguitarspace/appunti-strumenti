@@ -31,7 +31,8 @@
    * @param opts     { fretFrom, fretTo: intervallo forzato (tastiera intera);
    *                   cellWidth: larghezza fissa del tasto in px (SVG non ridimensionato);
    *                   path: Set di "corda:tasto" del percorso, gli altri pallini sono attenuati }
-   * Una posizione con `kind` ('root' | 'core' | 'other' | 'passing') segue la legenda del volume.
+   * Una posizione con `kind` ('root' | 'core' | 'other' | 'passing') segue la legenda del volume;
+   * `opts.kinds` dà lo stesso tipo per grado a tutte le posizioni che non ne hanno uno (ADR 0021).
    */
   function render(pattern, labels, title, opts = {}) {
     const lo = opts.fretFrom ?? pattern.minFret;
@@ -122,7 +123,9 @@
       let cls = (p.root ?? p.degree === 0) ? 'dot is-root' : 'dot';
       // Percorsi del volume (ADR 0019): legenda delle griglie, portanti piene, altri gradi vuoti,
       // note aggiunte tratteggiate.
-      if (p.kind === 'other' || p.kind === 'passing') cls += ' is-' + p.kind;
+      // In ogni ambito (ADR 0021) il tipo viene dal grado, con `opts.kinds`.
+      const kind = p.kind ?? (opts.kinds ? opts.kinds[p.degree] : null);
+      if (kind === 'other' || kind === 'passing') cls += ' is-' + kind;
       if (opts.path && !opts.path.has(key)) cls += ' is-off';
       const g = el('g', { class: cls, 'data-s': p.string, 'data-f': p.fret });
       g.appendChild(el('circle', { cx, cy, r }));
