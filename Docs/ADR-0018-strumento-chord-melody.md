@@ -1,6 +1,6 @@
 # ADR 0018 — Strumento Chord melody: melodie generate sulle griglie, nota al canto come vincolo, famiglia «tre voci»
 
-- Stato: Proposto (2026-11-25; decisioni dell'utente del 2026-11-25 al punto 1; rilascio 1a attuato il 2026-11-25 sul ramo `strumento-chord-melody`, da approvare; rilascio 1b da fare)
+- Stato: Proposto (2026-11-25; decisioni dell'utente del 2026-11-25 al punto 1; rilascio 1a attuato e pubblicato il 2026-11-25; rilascio 1b da fare)
 - Data: 2026-11-25
 - Analisi: [Appunti di Pratica, analisi 026](../../appunti-pratica/Docs/analisi/026-strumento-chord-melody.md)
 - Collegati: [ADR 0010](ADR-0010-suite-di-strumenti.md) (suite), [ADR 0011](ADR-0011-strumento-arpeggi.md)

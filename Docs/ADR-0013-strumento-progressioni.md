@@ -1,6 +1,6 @@
 # ADR 0013 — Strumento Progressioni: griglie del volume, ritmo d'attacco sulla linea del tempo, basso e parti audio
 
-- Stato: Proposto (2026-11-14; domande aperte decise dall'autore il 2026-11-14; implementato, passi 4.0–4.4 del piano; da accettare dopo la prova dell'utente)
+- Stato: Accettato (2026-12-17, dall'autore; proposto il 2026-11-14, domande aperte decise dall'autore il 2026-11-14; passi 4.0–4.4 del piano pubblicati il 2026-11-14)
 - Data: 2026-11-14
 - Piano: [plans/0002-suite-pratica.md](plans/0002-suite-pratica.md), fase 4
 - Collegati: [ADR 0003](ADR-0003-sintesi-karplus-strong.md), [ADR 0004](ADR-0004-scheduler-lookahead.md),

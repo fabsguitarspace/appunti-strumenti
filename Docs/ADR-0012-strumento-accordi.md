@@ -1,6 +1,6 @@
 # ADR 0012 — Strumento Accordi: voicing generati dalle formule, conduzione delle voci, pannello proprio
 
-- Stato: Proposto (2026-11-14; implementato, da accettare dopo la prova dell'utente)
+- Stato: Accettato (2026-12-17, dall'autore; proposto e pubblicato il 2026-11-14)
 - Data: 2026-11-14
 - Piano: [plans/0002-suite-pratica.md](plans/0002-suite-pratica.md), fase 3
 - Collegati: [ADR 0008](ADR-0008-assegnazione-posizioni.md), [ADR 0010](ADR-0010-suite-di-strumenti.md)

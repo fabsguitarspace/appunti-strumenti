@@ -1,6 +1,6 @@
 # ADR 0016 — Strumento Ritmi: figure come gironi di celle, linea sopra una base, click spostato
 
-- Stato: Proposto (attuato il 2026-11-22 sul ramo `strumento-ritmi`, da approvare)
+- Stato: Accettato (2026-12-17, dall'autore; attuato e pubblicato il 2026-11-22)
 - Data: 2026-11-22
 - Analisi: [Appunti di Pratica, analisi 025](../../appunti-pratica/Docs/analisi/025-ritmo-melodico.md)
 - Collegati: [ADR 0010](ADR-0010-suite-di-strumenti.md) (suite), [ADR 0011](ADR-0011-strumento-arpeggi.md)

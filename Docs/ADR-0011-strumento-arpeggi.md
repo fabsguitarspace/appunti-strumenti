@@ -1,6 +1,6 @@
 # ADR 0011 — Strumento Arpeggi: guscio comune, qualità come insiemi di gradi, diteggiature in posizione
 
-- Stato: Proposto (2026-11-14; implementato, da accettare dopo la prova dell'utente)
+- Stato: Accettato (2026-12-17, dall'autore; proposto e pubblicato il 2026-11-14)
 - Data: 2026-11-14
 - Piano: [plans/0002-suite-pratica.md](plans/0002-suite-pratica.md), fase 2
 - Collegati: [ADR 0005](ADR-0005-modello-esercizi.md), [ADR 0006](ADR-0006-ambito-esercizi.md),
