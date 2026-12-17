@@ -109,7 +109,7 @@
    * volta sola, più la scala della tonalità. Senza la scala il blues in Re♭ perderebbe di un punto
    * contro Do♯ (sette diesis) solo perché C7 torna più spesso di G7.
    */
-  const MODE_SCALE = { major: 'Ionica', minor: 'Eolia', dorian: 'Dorica' };
+  const MODE_SCALE = { major: 'Maggiore', minor: 'Minore naturale', dorian: 'Dorica' };
   let scales = null;
   function gridCost(chords, key, mode) {
     if (!scales) scales = Theory.catalog();
@@ -122,7 +122,7 @@
       cost += Theory.spellingCost(Chords.spell(c.quality, c.root));
       if (c.bass) cost += Theory.spellingCost([c.bass]);
     }
-    const scale = scales.find((s) => s.name === (MODE_SCALE[mode] || 'Ionica'));
+    const scale = scales.find((s) => s.name === (MODE_SCALE[mode] || 'Maggiore'));
     return cost + Theory.spellingCost(Theory.spell(scale, key));
   }
 

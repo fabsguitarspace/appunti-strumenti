@@ -41,7 +41,7 @@ test('gruppi: indice di gruppo e motivo che non entra', () => {
 });
 
 test('pool: estensione in ottave dalla tonica più grave', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const p2 = Pool.pitchPool({ kind: 'neck', fretFrom: 0, fretTo: 24 }, ctx, 2);
   assert.equal(p2.length, 15);
   assert.equal(p2[0].midi, 48); // C3
@@ -53,7 +53,7 @@ test('pool: estensione in ottave dalla tonica più grave', () => {
 });
 
 test('pool: una corda, Do ionica, tasti 0–24', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const pos = Pool.allowedPositions({ kind: 'strings', strings: [0], fretFrom: 0, fretTo: 24 }, ctx);
   assert.deepEqual(pos.map((q) => q.fret), [0, 1, 3, 5, 7, 8, 10, 12, 13, 15, 17, 19, 20, 22, 24]);
 });
@@ -120,7 +120,7 @@ test('tutti i preset × tutte le scale × toniche: eventi coerenti (diteggiatura
 });
 
 test('collegamento delle posizioni: segmenti in direzione alternata', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const r = Presets.build(ctx, { presetId: 'lin-up', direction: 'up', scope: { kind: 'chain' } });
   assert.ok(!r.error);
   const segs = [...new Set(r.events.map((e) => e.segment))];
@@ -132,7 +132,7 @@ test('collegamento delle posizioni: segmenti in direzione alternata', () => {
 });
 
 test('preset ritmici: levare e accenti impostati dal preset', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const r = Presets.build(ctx, { ...Presets.presetDefaults('rit-pickup'), scope: { kind: 'pattern', index: 0 } });
   assert.equal(r.pickupBeats, 0.25);
   const s = Presets.build(ctx, { ...Presets.presetDefaults('rit-shift'), scope: { kind: 'pattern', index: 0 } });

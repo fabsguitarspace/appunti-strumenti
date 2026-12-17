@@ -21,7 +21,7 @@ function checkPositions(r, scope, label) {
 }
 
 test('una corda, 1 ottava dalla tonica: tasti attesi', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const r = Presets.build(ctx, { presetId: 'lin-up', direction: 'up', extension: 1, scope: { kind: 'strings', strings: [0] } });
   assert.deepEqual(notes(r).map((e) => e.fret), [8, 10, 12, 13, 15, 17, 19, 20]);
 });
@@ -35,7 +35,7 @@ test('diteggiatura 3NPS: le posizioni sono quelle della diteggiatura', () => {
 });
 
 test('profili: verticale resta in posizione, orizzontale usa poche corde', () => {
-  const ctx = ctxOf(find('Ionica'), 7);
+  const ctx = ctxOf(find('Maggiore'), 7);
   const base = { presetId: 'lin-up', direction: 'up', extension: 2, scope: { kind: 'neck', allowOpen: false } };
   const v = notes(Presets.build(ctx, { ...base, profile: 'vertical' }));
   const frets = v.map((e) => e.fret);
@@ -69,7 +69,7 @@ test('determinismo e proprietà su tutte le scale e ambiti', () => {
 });
 
 test('tastiera intera bilanciata: niente salti oltre 5 tasti tra note vicine (Do, 2 ottave)', () => {
-  const ctx = ctxOf(find('Ionica'), 0);
+  const ctx = ctxOf(find('Maggiore'), 0);
   const r = notes(Presets.build(ctx, { presetId: 'lin-updown', direction: 'updown', extension: 2, scope: { kind: 'neck', allowOpen: false } }));
   for (let i = 1; i < r.length; i++) {
     assert.ok(Math.abs(r[i].fret - r[i - 1].fret) <= 5, `${r[i - 1].fret}→${r[i].fret}`);

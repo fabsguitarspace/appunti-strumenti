@@ -65,7 +65,7 @@ Vincoli osservati nel codice:
 
 ## Attuazione (2026-11-15)
 
-- `theory.js`: famiglie `pentatonic` e `bluesBebop`, dodici scale in coda al catalogo (45), funzione `collection`. I nomi del bebop minore sono «Bebop minore» (con la 7 maggiore) e «Bebop minore 3» (con la 3 maggiore).
+- `theory.js`: famiglie `pentatonic` e `bluesBebop`, dodici scale in coda al catalogo (45), funzione `collection`. I nomi del bebop minore sono «Bebop minore» (con la 7 maggiore) e «Bebop minore 3» (con la 3 maggiore). Dal 17 dicembre 2026 sono «Bebop minore (dorica con settima maggiore)» e «Bebop minore (dorica con terza maggiore)», come nel volume ([ADR 0020](ADR-0020-nomi-del-volume.md)).
 - `scale.js`: diteggiature in posizione per pentatoniche e scala blues, titolo e nota della sezione, intestazione («Pentatonica», «Scala blues», «Scala bebop») e avviso sugli intervalli per famiglia; `legacyFamilies` per le impostazioni salvate in precedenza.
 - `app.js`: salvataggio dell'elenco delle famiglie conosciute (`known`) e abilitazione delle famiglie nuove; inoltro di `patternScope` al pannello. `practice.js`: etichetta dell'ambito «Diteggiatura» presa dall'elemento montato.
 - `presets.js`: preset `seq-formula`.

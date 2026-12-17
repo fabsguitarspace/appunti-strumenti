@@ -56,9 +56,9 @@ test('trasporto nelle 12 tonalità: tasti 1–22, gradi giusti, ottava più bass
 });
 
 test('ambito «octave»: solo le note del percorso, in salita dalla fondamentale', () => {
-  const s = scales.get('ionica');
+  const s = scales.get('maggiore');
   const semis = T.semitones(s);
-  const atlas = G.atlasPaths(A.scale.ionica, semis, 7);
+  const atlas = G.atlasPaths(A.scale.maggiore, semis, 7);
   const ctx = Pool.context(semis, 7, G.threeNpsPatterns(s, 7), { atlas });
   const pick = Pool.allowedPositions({ kind: 'octave', path: '5-3' }, ctx);
   assert.deepEqual(pick.map((q) => [q.string, q.fret]), atlas.find((p) => p.id === '5-3').positions.map((q) => [q.string, q.fret]));
@@ -71,7 +71,7 @@ test('ambito «octave»: solo le note del percorso, in salita dalla fondamentale
   assert.equal(notes.length, 8);
   assert.equal(notes[0].degree, 0);
   assert.equal(notes[7].degree, 0);
-  const pool = Pool.pitchPool({ kind: 'octave', path: '6-1' }, Pool.context(semis, 0, [], { atlas: G.atlasPaths(A.scale.ionica, semis, 0) }));
+  const pool = Pool.pitchPool({ kind: 'octave', path: '6-1' }, Pool.context(semis, 0, [], { atlas: G.atlasPaths(A.scale.maggiore, semis, 0) }));
   assert.equal(pool.length, 8);
 });
 

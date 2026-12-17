@@ -35,11 +35,11 @@ test('pentatoniche, blues e bebop: in coda al catalogo, formule e ortografia (AD
   assert.equal(spelled('Scala blues', C), 'C Eb F Gb G Bb');
   assert.equal(spelled('Bebop di dominante', C), 'C D E F G A Bb B');
   assert.equal(spelled('Bebop maggiore', C), 'C D E F G G# A B');
-  assert.equal(spelled('Bebop minore', C), 'C D Eb F G A Bb B');
-  assert.equal(spelled('Bebop minore 3', C), 'C D Eb E F G A Bb');
+  assert.equal(spelled('Bebop minore (dorica con settima maggiore)', C), 'C D Eb F G A Bb B');
+  assert.equal(spelled('Bebop minore (dorica con terza maggiore)', C), 'C D Eb E F G A Bb');
   // Bebop minore 3 di Do = bebop di dominante di Fa (stesse classi di altezza).
   const pcs = (name, pc) => new Set(T.semitones(find(name)).map((x) => (x + pc) % 12));
-  assert.deepEqual(pcs('Bebop minore 3', 0), pcs('Bebop di dominante', 5));
+  assert.deepEqual(pcs('Bebop minore (dorica con terza maggiore)', 0), pcs('Bebop di dominante', 5));
 });
 
 test('pentatoniche e blues: diteggiature in posizione complete, entro cinque tasti', () => {
@@ -71,26 +71,26 @@ test('pentatoniche e blues: diteggiature in posizione complete, entro cinque tas
 
 test('formule dei modi', () => {
   assert.equal(T.formula(find('Dorica')), '1 2 b3 4 5 6 b7');
-  assert.equal(T.formula(find('Superlocria')), '1 b2 b3 b4 b5 b6 b7');
-  assert.equal(T.formula(find('Lidia b7')), '1 2 3 #4 5 6 b7');
+  assert.equal(T.formula(find('Alterata')), '1 b2 b3 b4 b5 b6 b7');
+  assert.equal(T.formula(find('Lidia dominante')), '1 2 3 #4 5 6 b7');
   assert.equal(T.formula(find('Frigia dominante')), '1 b2 3 4 5 b6 b7');
   assert.equal(T.formula(find('Diminuita b2 b4')), '1 b2 b3 b4 b5 b6 bb7');
   assert.equal(T.formula(find('Lidia aumentata #2')), '1 #2 3 #4 #5 6 7');
   assert.equal(T.formula(find('Dorica b5')), '1 2 b3 4 b5 6 b7');
   assert.equal(T.formula(find('Locria bb7')), '1 b2 b3 4 b5 b6 bb7');
   // Nomi allineati alle tabelle di Teoria (14 novembre 2026).
-  assert.equal(T.formula(find('Lidia #5')), '1 2 3 #4 #5 6 7');
-  assert.equal(T.formula(find('Misolidia b13')), '1 2 3 4 5 b6 b7');
-  assert.equal(T.formula(find('Eolia b5')), '1 2 b3 4 b5 b6 b7');
+  assert.equal(T.formula(find('Lidia aumentata')), '1 2 3 #4 #5 6 7');
+  assert.equal(T.formula(find('Misolidia b6')), '1 2 3 4 5 b6 b7');
+  assert.equal(T.formula(find('Locria con seconda naturale')), '1 2 b3 4 b5 b6 b7');
   assert.equal(T.formula(find('Locria ♮6')), '1 b2 b3 4 b5 6 b7');
 });
 
 test('ortografia', () => {
-  assert.equal(spelled('Ionica', C), 'C D E F G A B');
-  assert.equal(spelled('Superlocria', C), 'C Db Eb Fb Gb Ab Bb');
+  assert.equal(spelled('Maggiore', C), 'C D E F G A B');
+  assert.equal(spelled('Alterata', C), 'C Db Eb Fb Gb Ab Bb');
   assert.equal(spelled('Minore armonica', T.note(3, 1)), 'F# G# A B C# D E#');
   assert.equal(spelled('Diminuita semitono-tono', C), 'C Db D# E F# G A Bb');
-  assert.equal(spelled('Esatonale', T.note(1, -1)), 'Db Eb F G A Cb');
+  assert.equal(spelled('Toni interi', T.note(1, -1)), 'Db Eb F G A Cb');
 });
 
 test('i passi sommano a un\'ottava', () => {
@@ -112,7 +112,7 @@ test('nessuna tripla alterazione con la tonica migliore', () => {
 });
 
 test('la tonica migliore preferisce la scrittura leggibile', () => {
-  assert.deepEqual(T.bestRoots(find('Ionica'), 1), [T.note(1, -1)]);
+  assert.deepEqual(T.bestRoots(find('Maggiore'), 1), [T.note(1, -1)]);
 });
 
 test('notazione tipografica', () => {
@@ -125,7 +125,7 @@ test('notazione tipografica', () => {
 });
 
 test('Do ionica dalla tonica', () => {
-  const p = G.threeNpsPatterns(find('Ionica'), 0)[0];
+  const p = G.threeNpsPatterns(find('Maggiore'), 0)[0];
   assert.deepEqual(p.positions.map((x) => x.fret),
     [8, 10, 12, 8, 10, 12, 9, 10, 12, 9, 10, 12, 10, 12, 13, 10, 12, 13]);
   assert.equal(p.positions[0].degree, 0);

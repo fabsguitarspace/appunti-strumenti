@@ -177,30 +177,31 @@
   }
 
   /**
-   * Catalogo completo delle scale disponibili (46). I nomi dei modi delle minori seguono le
-   * tabelle di Appunti di Teoria (capitolo «Armonia funzionale»), al femminile come in Pratica.
-   * Pentatoniche, blues e bebop (ADR 0014) seguono i nomi di Appunti di Pratica e stanno in coda:
+   * Catalogo completo delle scale disponibili (46). Le collezioni del capitolo Scale di Appunti di
+   * Pratica portano il nome del volume (ADR 0020); gli altri modi seguono le tabelle di Appunti di
+   * Teoria (capitolo «Armonia funzionale»), al femminile. I nomi precedenti restano in `aka`.
+   * Pentatoniche, blues e bebop (ADR 0014) stanno in coda:
    * le estrazioni salvate usano l'indice nel catalogo, quindi le scale nuove si aggiungono in fondo.
    */
   function catalog() {
     return [
       ...modesOf('major', [0, 2, 4, 5, 7, 9, 11], [
-        ['Ionica', 'Maggiore naturale'],
+        ['Maggiore', 'Ionica, Maggiore naturale'],
         ['Dorica', ''],
         ['Frigia', ''],
         ['Lidia', ''],
-        ['Misolidia', 'Dominante'],
-        ['Eolia', 'Minore naturale'],
+        ['Dominante', 'Misolidia'],
+        ['Minore naturale', 'Eolia'],
         ['Locria', ''],
       ]),
       ...modesOf('melodic', [0, 2, 3, 5, 7, 9, 11], [
         ['Minore melodica', 'Minore jazz, Ionica b3'],
         ['Dorica b2', 'Frigia #6'],
-        ['Lidia #5', 'Lidia aumentata'],
-        ['Lidia b7', 'Misolidia #11, Lidia dominante, Acustica'],
-        ['Misolidia b13', 'Misolidia b6, Eolia dominante'],
-        ['Eolia b5', 'Locria ♮2, Semidiminuita'],
-        ['Superlocria', 'Alterata'],
+        ['Lidia aumentata', 'Lidia #5'],
+        ['Lidia dominante', 'Lidia b7, Misolidia #11, Acustica'],
+        ['Misolidia b6', 'Misolidia b13, Eolia dominante'],
+        ['Locria con seconda naturale', 'Locria ♮2, Eolia b5, Semidiminuita'],
+        ['Alterata', 'Superlocria'],
       ]),
       ...modesOf('harmonicMinor', [0, 2, 3, 5, 7, 8, 11], [
         ['Minore armonica', 'Eolia #7'],
@@ -220,7 +221,7 @@
         ['Lidia aumentata #2', ''],
         ['Locria bb7', ''],
       ]),
-      symmetric('Esatonale', 'Toni interi', '1 2 3 #4 #5 b7'),
+      symmetric('Toni interi', 'Esatonale', '1 2 3 #4 #5 b7'),
       symmetric('Diminuita semitono-tono', 'Ottatonica S-T, Dominante diminuita', '1 b2 #2 3 #4 5 6 b7'),
       symmetric('Diminuita tono-semitono', 'Ottatonica T-S', '1 2 b3 4 b5 b6 bb7 7'),
       symmetric('Aumentata', 'Esatonica 1½-S', '1 #2 3 5 #5 7'),
@@ -235,24 +236,35 @@
       collection('bluesBebop', 'Scala blues', '', '1 b3 4 b5 5 b7'),
       collection('bluesBebop', 'Bebop di dominante', '', '1 2 3 4 5 6 b7 7'),
       collection('bluesBebop', 'Bebop maggiore', '', '1 2 3 4 5 #5 6 7'),
-      collection('bluesBebop', 'Bebop minore', 'Bebop dorica', '1 2 b3 4 5 6 b7 7'),
-      collection('bluesBebop', 'Bebop minore 3', '', '1 2 b3 3 4 5 6 b7'),
+      collection('bluesBebop', 'Bebop minore (dorica con settima maggiore)', 'Bebop dorica', '1 2 b3 4 5 6 b7 7'),
+      collection('bluesBebop', 'Bebop minore (dorica con terza maggiore)', '', '1 2 b3 3 4 5 6 b7'),
       // ADR 0019: in coda, dopo le bebop, per non spostare gli indici delle estrazioni salvate.
       collection('pentatonic', 'Pentatonica dominante', '', '1 2 3 5 b7'),
     ];
   }
 
   /**
-   * Identificatori dei link derivati dai nomi precedenti all'allineamento con Teoria
-   * (14 novembre 2026): vecchio → nuovo, perché i link già condivisi continuino a funzionare.
+   * Identificatori dei link derivati da nomi precedenti, vecchio → attuale, perché i link già
+   * condivisi continuino a funzionare: allineamento con Teoria (14 novembre 2026) e nomi del
+   * volume Pratica (ADR 0020, 17 dicembre 2026). Ogni voce punta direttamente al nome attuale.
    */
   const LEGACY_SLUGS = {
-    'lidia-aumentata': 'lidia-s5',
-    'lidia-dominante': 'lidia-b7',
-    'misolidia-b6': 'misolidia-b13',
-    'locria-s2': 'eolia-b5',
+    // 14 novembre 2026
+    'locria-s2': 'locria-con-seconda-naturale',
     'locria-s6': 'locria-n6',
     'superlocria-bb7': 'diminuita-b2-b4',
+    // ADR 0020
+    ionica: 'maggiore',
+    misolidia: 'dominante',
+    eolia: 'minore-naturale',
+    'lidia-s5': 'lidia-aumentata',
+    'lidia-b7': 'lidia-dominante',
+    'misolidia-b13': 'misolidia-b6',
+    'eolia-b5': 'locria-con-seconda-naturale',
+    superlocria: 'alterata',
+    esatonale: 'toni-interi',
+    'bebop-minore': 'bebop-minore-dorica-con-settima-maggiore',
+    'bebop-minore-3': 'bebop-minore-dorica-con-terza-maggiore',
   };
 
   /** Sostituisce b/# nei nomi testuali (es. "Dorica b2") con ♭/♯. */

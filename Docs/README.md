@@ -33,6 +33,7 @@ Dal 19 novembre 2026, su richiesta dell'utente: `note-di-rilascio.html`, collega
 | [0017](ADR-0017-piano-elettrico.md) | Suono: piano elettrico selezionabile accanto alla chitarra | Accettato |
 | [0018](ADR-0018-strumento-chord-melody.md) | Strumento Chord melody: melodie generate sulle griglie, nota al canto come vincolo, famiglia «tre voci» | Proposto (rilascio 1a attuato, da approvare) |
 | [0019](ADR-0019-percorsi-del-volume.md) | Percorsi del volume negli strumenti Scale e Arpeggi; pentatonica dominante, ♭♭7, partenza nelle Scale | Accettato |
+| [0020](ADR-0020-nomi-del-volume.md) | Nomi delle scale come nel volume Pratica; vecchi identificatori ancora validi | Accettato |
 
 Formato: contesto, decisione, alternative scartate, conseguenze.
 Un ADR accettato non si modifica: se la decisione cambia se ne scrive uno nuovo che lo sostituisce.

@@ -211,14 +211,14 @@ chord-melody.html#v=1&chord=maj7&key=C&ex=tops&fam=drop2&string=1&bpm=60
 
 ### Identificatori delle scale
 
-`ionica` `dorica` `frigia` `lidia` `misolidia` `eolia` `locria` ·
-`minore-melodica` `dorica-b2` `lidia-s5` `lidia-b7` `misolidia-b13` `eolia-b5` `superlocria` ·
+`maggiore` `dorica` `frigia` `lidia` `dominante` `minore-naturale` `locria` ·
+`minore-melodica` `dorica-b2` `lidia-aumentata` `lidia-dominante` `misolidia-b6` `locria-con-seconda-naturale` `alterata` ·
 `minore-armonica` `locria-n6` `ionica-s5` `dorica-s4` `frigia-dominante` `lidia-s2` `diminuita-b2-b4` ·
 `maggiore-armonica` `dorica-b5` `frigia-b4` `lidia-b3` `misolidia-b2` `lidia-aumentata-s2` `locria-bb7` ·
-`esatonale` `diminuita-semitono-tono` `diminuita-tono-semitono` `aumentata` `aumentata-inversa` ·
+`toni-interi` `diminuita-semitono-tono` `diminuita-tono-semitono` `aumentata` `aumentata-inversa` ·
 `pentatonica-minore` `pentatonica-maggiore` `pentatonica-minore-6` `pentatonica-minore-7b5`
 `pentatonica-maggiore-b6` `pentatonica-maggiore-b2` `pentatonica-esatonale` ·
-`scala-blues` `bebop-di-dominante` `bebop-maggiore` `bebop-minore` `bebop-minore-3` · `pentatonica-dominante` (ADR 0019, in coda)
+`scala-blues` `bebop-di-dominante` `bebop-maggiore` `bebop-minore-dorica-con-settima-maggiore` `bebop-minore-dorica-con-terza-maggiore` · `pentatonica-dominante` (ADR 0019, in coda)
 
 Derivano dai nomi del catalogo (`js/theory.js`): `#` diventa `s`, `b` resta `b`, `♮` diventa `n`.
 Rinominare una scala cambia l'identificatore: il vecchio va aggiunto a `LEGACY_SLUGS` in
@@ -226,13 +226,21 @@ Rinominare una scala cambia l'identificatore: il vecchio va aggiunto a `LEGACY_S
 più usati e verifica che ogni vecchio identificatore porti a una scala esistente.
 
 Il 14 novembre 2026 sei modi delle minori sono stati rinominati come nelle tabelle di Appunti di
-Teoria. I vecchi identificatori restano validi:
+Teoria; il 17 dicembre 2026 le collezioni del capitolo Scale di Pratica hanno preso il nome del
+volume ([ADR 0020](ADR-0020-nomi-del-volume.md)). I vecchi identificatori restano validi:
 
-| Vecchio | Nuovo | Nome attuale |
+| Vecchio | Attuale | Nome attuale |
 |---|---|---|
-| `lidia-aumentata` | `lidia-s5` | Lidia ♯5 |
-| `lidia-dominante` | `lidia-b7` | Lidia ♭7 |
-| `misolidia-b6` | `misolidia-b13` | Misolidia ♭13 |
-| `locria-s2` | `eolia-b5` | Eolia ♭5 |
+| `ionica` | `maggiore` | Maggiore |
+| `misolidia` | `dominante` | Dominante |
+| `eolia` | `minore-naturale` | Minore naturale |
+| `lidia-s5` | `lidia-aumentata` | Lidia aumentata |
+| `lidia-b7` | `lidia-dominante` | Lidia dominante |
+| `misolidia-b13` | `misolidia-b6` | Misolidia ♭6 |
+| `eolia-b5`, `locria-s2` | `locria-con-seconda-naturale` | Locria con seconda naturale |
+| `superlocria` | `alterata` | Alterata |
+| `esatonale` | `toni-interi` | Toni interi |
+| `bebop-minore` | `bebop-minore-dorica-con-settima-maggiore` | Bebop minore (dorica con settima maggiore) |
+| `bebop-minore-3` | `bebop-minore-dorica-con-terza-maggiore` | Bebop minore (dorica con terza maggiore) |
 | `locria-s6` | `locria-n6` | Locria ♮6 |
 | `superlocria-bb7` | `diminuita-b2-b4` | Diminuita ♭2 ♭4 |

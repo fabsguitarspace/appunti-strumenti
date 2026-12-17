@@ -25,8 +25,8 @@ test('slug delle scale: unici, stabili, leggibili', () => {
   const slugs = T.catalog().map((s) => L.slug(s.name));
   assert.equal(new Set(slugs).size, slugs.length);
   // Questi identificatori compaiono nei link del volume: non devono cambiare.
-  for (const s of ['ionica', 'dorica', 'misolidia', 'minore-melodica', 'superlocria', 'lidia-b7',
-    'eolia-b5', 'minore-armonica', 'frigia-dominante', 'esatonale', 'diminuita-semitono-tono']) {
+  for (const s of ['maggiore', 'dorica', 'dominante', 'minore-melodica', 'alterata', 'lidia-dominante',
+    'locria-con-seconda-naturale', 'minore-armonica', 'frigia-dominante', 'toni-interi', 'diminuita-semitono-tono']) {
     assert.ok(slugs.includes(s), s);
   }
 });
@@ -36,7 +36,8 @@ test('slug di pentatoniche, blues e bebop (ADR 0014)', () => {
   assert.deepEqual(slugs.slice(33), [
     'pentatonica-minore', 'pentatonica-maggiore', 'pentatonica-minore-6', 'pentatonica-minore-7b5',
     'pentatonica-maggiore-b6', 'pentatonica-maggiore-b2', 'pentatonica-esatonale',
-    'scala-blues', 'bebop-di-dominante', 'bebop-maggiore', 'bebop-minore', 'bebop-minore-3',
+    'scala-blues', 'bebop-di-dominante', 'bebop-maggiore',
+    'bebop-minore-dorica-con-settima-maggiore', 'bebop-minore-dorica-con-terza-maggiore',
     'pentatonica-dominante', // ADR 0019, in coda
   ]);
 });
@@ -49,6 +50,17 @@ test('preset della formula: passo su, salto su, passo giù', () => {
   // Su cinque note (una pentatonica in un'ottava più la ripetizione): gruppi dagli indici 0 e 1.
   const k = M.melodic(6, p.melodic).map((x) => x.k);
   assert.deepEqual(k, [0, 1, 3, 2, 1, 2, 4, 3, 2, 3, 5, 4]);
+});
+
+test('nomi del volume Pratica (ADR 0020): i link precedenti portano alla stessa scala', () => {
+  const bySlug = new Map(T.catalog().map((s) => [L.slug(s.name), s]));
+  const was = { ionica: 'Maggiore', misolidia: 'Dominante', eolia: 'Minore naturale', 'lidia-s5': 'Lidia aumentata',
+    'lidia-b7': 'Lidia dominante', 'misolidia-b13': 'Misolidia b6', 'eolia-b5': 'Locria con seconda naturale',
+    superlocria: 'Alterata', esatonale: 'Toni interi', 'locria-s2': 'Locria con seconda naturale' };
+  for (const [old, name] of Object.entries(was)) assert.equal(bySlug.get(T.LEGACY_SLUGS[old]).name, name, old);
+  // I nomi precedenti restano visibili sotto il titolo («detta anche»).
+  assert.match(bySlug.get('alterata').aka, /Superlocria/);
+  assert.match(bySlug.get('lidia-dominante').aka, /Lidia b7/);
 });
 
 test('slug delle scale: i vecchi identificatori portano ai nomi nuovi', () => {
