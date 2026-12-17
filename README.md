@@ -11,7 +11,7 @@ Guitar-Scale-Practice. Nasce come versione web di `../../interval-master` (app d
 
 ## Funzioni
 
-- **Scala casuale** tra 45 scale × 12 toniche: i 7 modi di maggiore, minore melodica, minore
+- **Scala casuale** tra 46 scale × 12 toniche: i 7 modi di maggiore, minore melodica, minore
   armonica e maggiore armonica, 5 scale simmetriche, 7 pentatoniche (minore, maggiore e cinque
   alterate) e 5 scale fra blues e bebop. Note con ortografia corretta, formula, struttura T/S,
   diteggiature a 3 note per corda; per pentatoniche e scala blues diteggiature in posizione.

@@ -296,6 +296,9 @@ select {
 .dot text { fill: var(--note-ink); font-weight: 650; }
 .dot.is-root circle { fill: var(--accent); }
 .dot.is-root text { fill: var(--accent-ink); }
+.dot.is-other circle, .dot.is-passing circle { fill: var(--surface); stroke: var(--note); stroke-width: 1.6; }
+.dot.is-passing circle { stroke-dasharray: 3 2; }
+.dot.is-other text, .dot.is-passing text { fill: var(--note); }
 
 /* ------------------------------------------------------------ Stato vuoto */
 
@@ -475,6 +478,8 @@ body.has-transport .transport-slot { display: flex; flex: 1; min-width: 0; }
 .dot circle, .dot text { transition: transform .08s ease; transform-box: fill-box; transform-origin: center; }
 .dot.is-playing { opacity: 1; }
 .dot.is-playing circle { fill: var(--playing); transform: scale(1.22); stroke: var(--surface); stroke-width: 2; }
+.dot.is-playing circle { stroke-dasharray: none; }
+.dot.is-playing.is-other text, .dot.is-playing.is-passing text { fill: var(--note-ink); }
 .dot.is-playing text { fill: var(--playing-ink); }
 
 /* --- Pannello Esercizi */

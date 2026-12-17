@@ -7,6 +7,7 @@
   'use strict';
 
   const { Theory: T, Chords: C, Guitar: G, Presets, App } = window;
+  const atlas = (window.AtlasData && window.AtlasData.arpeggi) || {};
   const chords = C.catalog();
   const INTERVALS = { 2: '2ª m', 3: '3ª m', 4: '3ª M', 5: '4ª' };
 
@@ -40,6 +41,8 @@
         semis,
         rootOnce: q.rootOnce,
         patterns: G.positionPatterns(semis, T.pitchClass(root)),
+        atlas: G.atlasPaths(atlas[q.id], semis, T.pitchClass(root)),
+        atlasNote: 'Gli stessi otto percorsi delle griglie di Appunti di Pratica, trasportati: fondamentale in rosso, note guida piene, quinta e nona vuote. Ogni percorso sta nell\'ottava più bassa senza corde a vuoto.',
         patternMeta: (pat) => `dalla ${pat.startDegree === 0 ? 'fondamentale' : degreeLabels[pat.startDegree]} (${noteLabels[pat.startDegree]}) · tasti ${pat.minFret}–${pat.maxFret}`,
         sectionTitle: 'Diteggiature in posizione',
         sectionNote: 'Accordatura standard (EADGBE). Una diteggiatura per ogni nota di partenza sulla 6ª corda, entro cinque tasti; fondamentale in rosso.',

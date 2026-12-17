@@ -330,12 +330,37 @@
       grid,
     );
 
+    // Percorsi di un'ottava del volume (ADR 0019), con la legenda delle griglie.
+    let atlasGroup = null;
+    const atlas = v.atlas && v.atlas.length ? v.atlas : null;
+    const atlasSection = atlas && h('section', { class: 'fingerings atlas' },
+      h('div', { class: 'section-head' }, h('h2', {}, 'Percorsi del volume')),
+      h('p', { class: 'muted small' }, v.atlasNote),
+      h('div', { class: 'patterns' }, atlas.flatMap((pat) => {
+        const caption = `Corda ${pat.string} · ${pat.n}`;
+        const meta = `tasti ${pat.minFret}–${pat.maxFret}`;
+        const g = `Dalla corda ${pat.string}`;
+        const groupHead = g !== atlasGroup ? h('h3', { class: 'pattern-group' }, g) : null;
+        atlasGroup = g;
+        return [groupHead, h('figure', { class: 'card pattern', 'data-atlas': pat.id },
+          h('figcaption', {},
+            h('span', { class: 'cap-text' }, h('strong', {}, caption), h('span', {}, meta)),
+            h('button', {
+              type: 'button', class: 'quick-btn', 'data-quick-atlas': pat.id,
+              'aria-label': `Ascolta: ${caption}`,
+              onclick: () => P.quickPlayAtlas(pat.id),
+            }, h('span', { class: 't-icon', 'aria-hidden': 'true' }))),
+          F.render(pat, labels, `${caption}, ${meta}`),
+        )];
+      })),
+    );
+
     const practiceHost = h('div', { class: 'practice-host' });
-    out.replaceChildren(...[head, practiceHost, fingerings].filter(Boolean));
+    out.replaceChildren(...[head, practiceHost, fingerings, atlasSection].filter(Boolean));
     P.mount({
       key: `${p[K]}:${p.root.letter}:${p.root.accidental}`,
       item, root: p.root,
-      semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns,
+      semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns, atlas: atlas || [],
       degreeLabels: v.degreeLabels, noteLabels: v.noteLabels,
       rootPc: T.pitchClass(p.root),
       labelMode: state.dotLabel,

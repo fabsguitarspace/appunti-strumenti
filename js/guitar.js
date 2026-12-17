@@ -105,7 +105,37 @@
     });
   }
 
-  const Guitar = { TUNING, STRING_NAMES, MAX_FRET, threeNpsPatterns, positionPatterns };
+  /** Tasti ammessi per i percorsi del volume: nessuna corda a vuoto, come nelle griglie. */
+  const ATLAS_FRETS = [1, 22];
+
+  /**
+   * Percorsi di un'ottava del volume (AtlasData, ADR 0019) trasportati sulla tonica.
+   * Ogni percorso in Do si sposta di k semitoni, k ≡ tonica (mod 12), nell'ottava più bassa che
+   * evita le corde a vuoto (tasto ≥ 1) e resta entro il 22° tasto: la stessa regola delle griglie.
+   * @param entry   voce di AtlasData ({ paths: [{ string, n, notes: [[corda, tasto, semitoni, tipo]] }] })
+   * @param semis   classi di altezza dei gradi (indice 0 = tonica)
+   * @returns [{ id: '6-2', string (corda di partenza, 6 = Mi grave), n, positions, minFret, maxFret }]
+   *          positions come le altre diteggiature ({ string 0 = 6ª, fret, degree }) più `kind`.
+   */
+  function atlasPaths(entry, semis, rootPc) {
+    if (!entry) return [];
+    const [lo, hi] = ATLAS_FRETS;
+    const out = [];
+    for (const p of entry.paths) {
+      const frets = p.notes.map((q) => q[1]);
+      let shift = mod(rootPc, 12) - 12;
+      while (Math.min(...frets) + shift < lo) shift += 12;
+      if (Math.max(...frets) + shift > hi) continue;
+      const positions = p.notes.map(([string, fret, semitones, kind]) => ({
+        string: 6 - string, fret: fret + shift, degree: semis.indexOf(mod(semitones, 12)), kind,
+      }));
+      const fs = positions.map((q) => q.fret);
+      out.push({ id: `${p.string}-${p.n}`, string: p.string, n: p.n, positions, minFret: Math.min(...fs), maxFret: Math.max(...fs) });
+    }
+    return out;
+  }
+
+  const Guitar = { TUNING, STRING_NAMES, MAX_FRET, ATLAS_FRETS, threeNpsPatterns, positionPatterns, atlasPaths };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Guitar;
   else root.Guitar = Guitar;

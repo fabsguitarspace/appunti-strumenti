@@ -17,7 +17,7 @@
    * suona una volta sola e sopra è sostituita dalla nona (vedi pitchPool).
    */
   function context(semis, rootPc, patterns, opts = {}) {
-    return { semis, rootPc, patterns: patterns || [], rootOnce: !!opts.rootOnce };
+    return { semis, rootPc, patterns: patterns || [], rootOnce: !!opts.rootOnce, atlas: opts.atlas || [] };
   }
 
   /** Indice di grado di una nota MIDI nella scala, oppure -1. */
@@ -29,9 +29,16 @@
 
   /**
    * Posizioni (corda, tasto) della scala che l'ambito ammette.
-   * scope.kind: neck | strings | pattern | position | chain
+   * scope.kind: neck | strings | pattern | position | chain | octave (percorso del volume, ADR 0019)
    */
   function allowedPositions(scope, ctx) {
+    if (scope.kind === 'octave') {
+      const p = atlasPath(scope, ctx);
+      if (!p) return [];
+      return p.positions.map((q) => ({
+        string: q.string, fret: q.fret, midi: TUNING[q.string] + q.fret, degree: q.degree,
+      }));
+    }
     if (scope.kind === 'pattern') {
       const p = ctx.patterns[scope.index] || ctx.patterns[0];
       if (!p) return [];
@@ -71,6 +78,12 @@
       }
     }
     return out;
+  }
+
+  /** Percorso del volume scelto dall'ambito (`scope.path`, es. '6-2'); il primo se non c'è. */
+  function atlasPath(scope, ctx) {
+    const list = ctx.atlas || [];
+    return list.find((p) => p.id === scope.path) || list[0] || null;
   }
 
   /** Segmenti di una catena: di default tutte le diteggiature 3NPS, dal basso verso l'alto. */
@@ -126,7 +139,7 @@
     return pool;
   }
 
-  const Pool = { context, degreeOf, allowedPositions, chainSegments, positionsByMidi, pitchPool };
+  const Pool = { context, degreeOf, allowedPositions, atlasPath, chainSegments, positionsByMidi, pitchPool };
 
   if (isNode) module.exports = Pool;
   else root.Pool = Pool;

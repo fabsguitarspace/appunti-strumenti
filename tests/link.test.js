@@ -37,6 +37,7 @@ test('slug di pentatoniche, blues e bebop (ADR 0014)', () => {
     'pentatonica-minore', 'pentatonica-maggiore', 'pentatonica-minore-6', 'pentatonica-minore-7b5',
     'pentatonica-maggiore-b6', 'pentatonica-maggiore-b2', 'pentatonica-esatonale',
     'scala-blues', 'bebop-di-dominante', 'bebop-maggiore', 'bebop-minore', 'bebop-minore-3',
+    'pentatonica-dominante', // ADR 0019, in coda
   ]);
 });
 

@@ -11,8 +11,8 @@ puri si caricano anche da Node per i test. È una suite di strumenti con nucleo 
 | Pagina | Contenuto |
 |---|---|
 | `index.html` | scelta dello strumento (Scale, Arpeggi, Accordi, Progressioni, Ritmi e Chord melody), ritorno al volume |
-| `scale.html` | strumento Scale: scala casuale, diteggiature 3NPS o in posizione (pentatoniche e blues, ADR 0014), esercizi, trasporto |
-| `arpeggi.html` | strumento Arpeggi: arpeggio casuale (19 qualità), diteggiature in posizione, rivolti, esercizi, trasporto |
+| `scale.html` | strumento Scale: scala casuale, diteggiature 3NPS o in posizione (pentatoniche e blues, ADR 0014), percorsi del volume (ADR 0019), esercizi, trasporto |
+| `arpeggi.html` | strumento Arpeggi: arpeggio casuale (19 qualità), diteggiature in posizione, percorsi del volume (ADR 0019), rivolti, esercizi, trasporto |
 | `accordi.html` | strumento Accordi: accordo casuale, voicing shell/triadi strette e late/drop/senza fondamentale/strutture superiori/quarte/cluster/tre voci in diagrammi, rivolti, ciclo delle quarte, II–V–I, trasporto |
 | `progressioni.html` | strumento Progressioni: progressione casuale del capitolo 7, griglia, accompagnamento, basso, note guida, quiz sui gradi romani, trasporto |
 | `ritmi.html` | strumento Ritmi (ADR 0016): figura ritmica casuale della pagina «Ritmo melodico», griglia ritmica, linea sopra una base, click spostato, quiz di lettura, trasporto |
@@ -55,8 +55,9 @@ events.js (Events.notesOf: note di un evento, singole o simultanee)  link.js (Li
 | Modulo | Responsabilità | Node |
 |---|---|---|
 | `theme.js` | tema chiaro/scuro dal parametro `theme` del link (per scheda) | no |
-| `theory.js` | note, gradi, catalogo 45 scale (pentatoniche, blues e bebop in coda, ADR 0014), spelling enarmonico, ♭/♯ | sì |
-| `guitar.js` | diteggiature 3NPS (18 posizioni per grado di partenza) e in posizione (`positionPatterns`) per gli arpeggi e per pentatoniche e scala blues | sì |
+| `theory.js` | note, gradi, catalogo 46 scale (pentatoniche, blues e bebop in coda, ADR 0014; pentatonica dominante in fondo, ADR 0019), spelling enarmonico, ♭/♯ | sì |
+| `guitar.js` | diteggiature 3NPS (18 posizioni per grado di partenza) e in posizione (`positionPatterns`) per gli arpeggi e per pentatoniche e scala blues; trasporto dei percorsi del volume (`atlasPaths`, ottava più bassa senza corde a vuoto, ADR 0019) | sì |
+| `atlas-data.js` | percorsi di un'ottava delle griglie di Pratica in Do (29 scale, 15 arpeggi), **generato** da `appunti-pratica/scripts/export_atlas_data.py`: non modificarlo a mano (ADR 0019) | sì |
 | `chords.js` | 19 qualità come insiemi di gradi (più `extra()`: 7♭9 per Progressioni), ortografia, sigle, trasposizione | sì |
 | `progression.js` | griglie di accordi (ADR 0013): sigle (`parseSymbol`), ritmo armonico, trasposizione per lettere e semitoni, nome della tonalità, gradi romani; `realize` → battute e linea del tempo | sì |
 | `progressions.js` | catalogo delle 14 griglie del capitolo 7 del volume (id pubblici, sezioni, forma, centri) | sì |

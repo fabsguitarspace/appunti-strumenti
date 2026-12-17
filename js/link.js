@@ -90,6 +90,7 @@
     if (sc.kind === 'strings') p.strings = stringsParam(sc.strings);
     if (sc.kind === 'pattern') p.pattern = sc.index + 1;
     if (sc.kind === 'position') p.fret = sc.fret;
+    if (sc.kind === 'octave' && sc.path) p.path = sc.path;
     if (sc.kind === 'neck' || sc.kind === 'strings' || sc.kind === 'position') p.profile = s.profile;
     p.bpm = s.bpm;
     return p;
@@ -105,7 +106,7 @@
     if (p.preset) out.presetId = p.preset;
     if (p.dir) out.direction = p.dir;
     if (p.ext) out.extension = p.ext === 'full' ? 'full' : int(p.ext, 1, 3);
-    if (p.start !== undefined) { const n = int(p.start, 1, 7); if (n) out.startDegree = n - 1; }
+    if (p.start !== undefined) { const n = int(p.start, 1, 8); if (n) out.startDegree = n - 1; }
     if (p.rhythm) out.rhythmId = p.rhythm;
     if (p.accent) out.accent = /^\d+$/.test(p.accent) ? int(p.accent, 2, 4) : p.accent;
     if (p.shift !== undefined) out.accentOffset = int(p.shift, 0, 3);
@@ -117,6 +118,7 @@
     if (p.strings) { const st = stringsFrom(p.strings); if (st.length) scope.strings = st; }
     if (p.pattern !== undefined) { const i = int(p.pattern, 1, 24); if (i) scope.index = i - 1; }
     if (p.fret !== undefined) scope.fret = int(p.fret, 0, 20);
+    if (p.path !== undefined && /^[2-6]-[1-3]$/.test(p.path)) scope.path = p.path;
     if (p.profile) out.profile = p.profile;
     if (p.bpm !== undefined) out.bpm = int(p.bpm, 1, 999);
     for (const k of Object.keys(scope)) if (scope[k] === undefined) delete scope[k];

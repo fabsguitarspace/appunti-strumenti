@@ -24,10 +24,14 @@
   const OFFSETS = [['0', 'Nessuno'], ['1', '+1'], ['2', '+2'], ['3', '+3']];
   const PICKUPS = [['0', 'Nessuno'], ['1', '1 nota'], ['2', '2 note'], ['3', '3 note']];
   let SCOPES = [];
+  // «Percorso del volume» (ADR 0019) è sempre valido per i link e il salvataggio; il menu lo
+  // mostra solo se l'elemento corrente ha percorsi nell'atlante.
   const scopesFor = (patternScope) => [
     ['neck', 'Tastiera intera'], ['strings', 'Corde'], ['pattern', patternScope],
-    ['position', 'Posizione (5 tasti)'], ['chain', 'Collegamento posizioni'],
+    ['position', 'Posizione (5 tasti)'], ['chain', 'Collegamento posizioni'], ['octave', 'Percorso del volume'],
   ];
+  /** Ambiti senza estensione né nota di partenza: percorsi fissi. */
+  const fixedPath = (kind) => kind === 'chain' || kind === 'octave';
   const PROFILES = [['balanced', 'Bilanciata'], ['horizontal', 'Orizzontale'], ['vertical', 'Verticale']];
   const label = (list, v) => (list.find(([k]) => k === String(v)) || [null, ''])[1];
 
@@ -87,7 +91,7 @@
 
   // ------------------------------------------------------------ Stato
 
-  let mounted = null;    // { key, semis, rootOnce, patterns, degreeLabels, noteLabels, rootPc, labelMode, container, title, hint, link }
+  let mounted = null;    // { key, semis, rootOnce, patterns, atlas, degreeLabels, noteLabels, rootPc, labelMode, container, title, hint, link }
   let exercise = null;   // risultato di build del catalogo (cache)
   let current = null;    // evento evidenziato
   const openAxes = new Set(DESKTOP.matches ? ['cosa', 'come', 'dove', 'opzioni'] : []);
@@ -160,13 +164,22 @@
   // ------------------------------------------------------------ Esercizio
 
   function ctx() {
-    return Pool.context(mounted.semis, mounted.rootPc, mounted.patterns, { rootOnce: mounted.rootOnce });
+    return Pool.context(mounted.semis, mounted.rootPc, mounted.patterns, { rootOnce: mounted.rootOnce, atlas: mounted.atlas });
+  }
+
+  const hasAtlas = () => !!(mounted && mounted.atlas && mounted.atlas.length);
+
+  /** Percorso del volume scelto (o il primo), oppure null. */
+  function atlasPath() {
+    return hasAtlas() ? Pool.atlasPath(settings.scope, ctx()) : null;
   }
 
   function getExercise() {
     if (!exercise) {
       const s = { ...settings, scope: { ...settings.scope } };
       if (s.scope.kind === 'pattern') s.scope.index = Math.min(s.scope.index, mounted.patterns.length - 1);
+      if (s.scope.kind === 'octave' && !hasAtlas()) s.scope = { kind: 'pattern', index: 0 };
+      if (s.scope.kind === 'octave') { s.extension = 'full'; s.startDegree = 0; }
       s.extension = s.extension === 'full' ? 'full' : Number(s.extension);
       s.accent = /^\d+$/.test(String(s.accent)) ? Number(s.accent) : s.accent;
       if (!cfg.start || s.startDegree >= mounted.semis.length) s.startDegree = 0;
@@ -200,6 +213,11 @@
     const p = playing();
     const ex = mounted && getExercise();
     transport.setPlayButton(!!p && p.mode === 'exercise', !ex || !ex.events.length);
+    document.querySelectorAll('[data-quick-atlas]').forEach((b) => {
+      const active = !!p && p.mode === 'atlas' && p.path === b.dataset.quickAtlas;
+      b.classList.toggle('is-on', active);
+      b.setAttribute('aria-label', `${active ? 'Ferma' : 'Ascolta'} il percorso ${b.dataset.quickAtlas.replace('-', ' · ')}`);
+    });
     document.querySelectorAll('[data-quick]').forEach((b) => {
       const i = Number(b.dataset.quick);
       const active = !!p && p.mode === 'pattern' && p.patternIndex === i;
@@ -235,6 +253,18 @@
     if (ex.events.length) transport.start(ex, 'pattern', { patternIndex: index });
   }
 
+  /** Ascolto rapido di un percorso del volume (ADR 0019): su e giù, ottavi, senza metronomo. */
+  function quickPlayAtlas(path) {
+    if (!mounted) return;
+    const p = playing();
+    if (p && p.mode === 'atlas' && p.path === path) { stop(); return; }
+    const ex = cat.build(ctx(), {
+      presetId: 'lin-updown', direction: 'updown', extension: 'full', rhythmId: 'eighths',
+      accent: 'beat', accentOffset: 0, pickup: 0, scope: { kind: 'octave', path }, profile: 'balanced',
+    });
+    if (ex.events.length) transport.start(ex, 'atlas', { path });
+  }
+
   function stop() {
     transport.stop();
     updatePlayButton();
@@ -256,8 +286,10 @@
       if (follow && k === 0) followX(c.querySelector('.neck-scroll'), d);
     });
     if (p && p.mode === 'pattern') { mark(`figure[data-pattern="${p.patternIndex}"]`); return; }
+    if (p && p.mode === 'atlas') { mark(`figure[data-atlas="${p.path}"]`); return; }
     mark(null, true);
     if (settings.scope.kind === 'pattern') mark(`figure[data-pattern="${settings.scope.index}"]`);
+    if (settings.scope.kind === 'octave' && atlasPath()) mark(`figure[data-atlas="${atlasPath().id}"]`);
     const num = c.querySelector(`.tab-num[data-i="${ev.i}"]`);
     if (num) { num.classList.add('is-playing'); followY(c.querySelector('.tab-scroll'), num.ownerSVGElement); }
     const li = c.querySelector(`.degree-seq [data-i="${ev.i}"]`);
@@ -299,10 +331,10 @@
     const presets = cat.PRESETS.filter((x) => x.category === s.category);
     const hint = mounted.hint && mounted.hint(s.category);
     // Nota di partenza (arpeggi: rivolti): vale con un'estensione in ottave, non con «Tutta».
-    const canStart = cfg.start && s.scope.kind !== 'chain' && s.extension !== 'full';
+    const canStart = cfg.start && !fixedPath(s.scope.kind) && s.extension !== 'full';
     const startAt = canStart && s.startDegree < mounted.semis.length ? s.startDegree : 0;
     const starts = mounted.degreeLabels.map((_, d) => [String(d), d === 0 ? `Fondamentale (${labelFor(0)})` : labelFor(d)]);
-    return axis('cosa', 'Cosa', `${p.label} · ${label(DIRECTIONS, s.direction)}${s.scope.kind === 'chain' ? '' : ' · ' + label(EXTENSIONS, s.extension)}${startAt ? ' · da ' + labelFor(startAt) : ''}`,
+    return axis('cosa', 'Cosa', `${p.label} · ${label(DIRECTIONS, s.direction)}${fixedPath(s.scope.kind) ? '' : ' · ' + label(EXTENSIONS, s.extension)}${startAt ? ' · da ' + labelFor(startAt) : ''}`,
       select('category', 'Famiglia', cat.CATEGORIES.map((c) => [c.id, c.label]), s.category, (v) => change((st) => {
         st.category = v;
         Object.assign(st, cat.presetDefaults(cat.PRESETS.find((x) => x.category === v).id));
@@ -311,7 +343,7 @@
         Object.assign(st, cat.presetDefaults(v));
       })),
       segmented('direction', 'Direzione', DIRECTIONS, s.direction, (v) => change((st) => { st.direction = v; })),
-      s.scope.kind !== 'chain' && select('extension', 'Estensione', EXTENSIONS, s.extension, (v) => change((st) => { st.extension = v; })),
+      !fixedPath(s.scope.kind) && select('extension', 'Estensione', EXTENSIONS, s.extension, (v) => change((st) => { st.extension = v; })),
       canStart && select('start', 'Partenza da', starts, startAt, (v) => change((st) => { st.startDegree = Number(v); })),
       hint && h('p', { class: 'muted small' }, hint),
     );
@@ -340,10 +372,13 @@
     if (sc.kind === 'strings') detail += ' ' + [...sc.strings].sort().reverse().map((x) => STRING_LABELS[x]).join('');
     if (sc.kind === 'pattern') detail += ' ' + (Math.min(sc.index, n - 1) + 1);
     if (sc.kind === 'position') detail += ' al tasto ' + sc.fret;
+    const ap = sc.kind === 'octave' ? atlasPath() : null;
+    if (ap) detail += ` · corda ${ap.string} · ${ap.n}`;
+    const scopes = SCOPES.filter(([k]) => k !== 'octave' || hasAtlas());
     const fingeringMatters = sc.kind === 'neck' || sc.kind === 'strings' || sc.kind === 'position';
     if (fingeringMatters) detail += ' · ' + label(PROFILES, s.profile);
     return axis('dove', 'Dove', detail,
-      select('scope', 'Ambito', SCOPES, sc.kind, (v) => change((st) => { st.scope.kind = v; })),
+      select('scope', 'Ambito', scopes, sc.kind, (v) => change((st) => { st.scope.kind = v; })),
       (sc.kind === 'neck' || sc.kind === 'strings') && h('div', { class: 'field-row' },
         select('from', 'Dal tasto', frets, sc.fretFrom, (v) => change((st) => { st.scope.fretFrom = Number(v); })),
         select('to', 'Al tasto', frets, sc.fretTo, (v) => change((st) => { st.scope.fretTo = Number(v); }))),
@@ -359,6 +394,11 @@
       sc.kind === 'pattern' && chips('pattern', 'Diteggiatura', Array.from({ length: n }, (_, i) => [String(i), String(i + 1)]),
         (v) => Number(v) === Math.min(sc.index, n - 1),
         (v) => change((st) => { st.scope.index = Number(v); })),
+      ap && chips('atlas', 'Percorso (corda di partenza · numero, come nel volume)',
+        mounted.atlas.map((x) => [x.id, `${x.string}·${x.n}`]),
+        (v) => v === ap.id,
+        (v) => change((st) => { st.scope.path = v; })),
+      ap && h('p', { class: 'muted small' }, 'Un\'ottava, dalla fondamentale, come nelle griglie del volume: l\'esercizio usa solo le note del percorso.'),
       sc.kind === 'position' && select('position', 'Tasto di partenza', frets.slice(0, 21), sc.fret, (v) => change((st) => { st.scope.fret = Number(v); })),
       sc.kind === 'chain' && h('p', { class: 'muted small' }, `L'esercizio si ripete nelle ${n} diteggiature dal basso verso l'alto, una volta in salita e una in discesa.`),
       fingeringMatters && segmented('profile', 'Distribuzione', PROFILES, s.profile, (v) => change((st) => { st.profile = v; })),
@@ -419,7 +459,7 @@
   /** URL completo che riapre questo elemento con questo esercizio (Docs/deep-link.md). */
   function exerciseUrl() {
     const base = root.location.href.split('#')[0];
-    const s = { ...settings, startDegree: cfg.start && settings.extension !== 'full' && settings.scope.kind !== 'chain' ? settings.startDegree : 0 };
+    const s = { ...settings, startDegree: cfg.start && settings.extension !== 'full' && !fixedPath(settings.scope.kind) ? settings.startDegree : 0 };
     return base + Link.build({ ...mounted.link, ...Link.encodeExercise(s) });
   }
 
@@ -453,7 +493,13 @@
     let hi = 24;
     if (sc.kind === 'neck' || sc.kind === 'strings') { lo = Math.min(sc.fretFrom, sc.fretTo); hi = Math.max(sc.fretFrom, sc.fretTo); }
     else if (used.length) { lo = Math.max(0, Math.min(...used) - 1); hi = Math.min(24, Math.max(...used) + 1); }
-    const all = Pool.allowedPositions({ kind: 'neck', fretFrom: lo, fretTo: hi }, ctx());
+    let all = Pool.allowedPositions({ kind: 'neck', fretFrom: lo, fretTo: hi }, ctx());
+    const ap = sc.kind === 'octave' ? atlasPath() : null;
+    if (ap) {
+      // Legenda del volume sulle note del percorso (portanti, altri gradi, note aggiunte).
+      const kinds = new Map(ap.positions.map((q) => [q.string + ':' + q.fret, q.kind]));
+      all = all.map((q) => (kinds.has(q.string + ':' + q.fret) ? { ...q, kind: kinds.get(q.string + ':' + q.fret) } : q));
+    }
     const labels = mounted.degreeLabels.map((_, d) => labelFor(d));
     const svg = Fretboard.render({ positions: all, minFret: lo, maxFret: hi }, labels,
       'Percorso dell\'esercizio sulla tastiera', { fretFrom: lo, fretTo: hi, cellWidth: 36, path });
@@ -612,7 +658,7 @@
   configure({});
 
   root.Practice = {
-    configure, mount, unmount, quickPlay, togglePlay, stop, applyLink,
+    configure, mount, unmount, quickPlay, quickPlayAtlas, togglePlay, stop, applyLink,
     bumpBpm: (d) => transport.bumpBpm(d),
     isActive: () => !!mounted,
     isOpen: () => panelOpen,

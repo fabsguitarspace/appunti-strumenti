@@ -10,7 +10,7 @@ const spelled = (name, root) => T.spell(find(name), root).map((n) => T.noteToStr
 const C = T.note(0, 0);
 
 test('dimensione del catalogo', () => {
-  assert.equal(T.catalog().length, 4 * 7 + 5 + 7 + 5);
+  assert.equal(T.catalog().length, 4 * 7 + 5 + 7 + 5 + 1);
 });
 
 // Pentatoniche e scala blues: diteggiature in posizione (ADR 0014); le altre 3NPS.

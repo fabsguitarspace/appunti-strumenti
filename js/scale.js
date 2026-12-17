@@ -7,6 +7,7 @@
   'use strict';
 
   const { Theory: T, Guitar: G, Link, Presets, App } = window;
+  const atlas = (window.AtlasData && window.AtlasData.scale) || {};
   const scales = T.catalog();
 
   /** Diteggiature in posizione per le collezioni di cinque o sei note di pentatoniche e blues. */
@@ -41,7 +42,7 @@
     bestRoots: (scale, pc) => T.bestRoots(scale, pc),
     title: (scale, root) => `${T.noteToString(root, true)} ${T.prettify(scale.name)}`,
     poolLabel: 'Scale nel pool',
-    practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: false },
+    practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: true },
     view(scale, root) {
       const notes = T.spell(scale, root);
       const noteLabels = notes.map((n) => T.noteToString(n, true));
@@ -59,6 +60,8 @@
         patterns: inPosition
           ? G.positionPatterns(T.semitones(scale), T.pitchClass(root))
           : G.threeNpsPatterns(scale, T.pitchClass(root)),
+        atlas: G.atlasPaths(atlas[Link.slug(scale.name)], T.semitones(scale), T.pitchClass(root)),
+        atlasNote: 'Gli stessi percorsi di un\'ottava delle griglie di Appunti di Pratica, trasportati: fondamentale in rosso, gradi portanti pieni, altri gradi vuoti, note aggiunte tratteggiate. Ogni percorso sta nell\'ottava più bassa senza corde a vuoto.',
         patternScope: inPosition ? 'Diteggiatura in posizione' : 'Diteggiatura 3NPS',
         patternMeta: (pat) => `dal grado ${degreeLabels[pat.startDegree]} (${noteLabels[pat.startDegree]}) · tasti ${pat.minFret}–${pat.maxFret}`,
         sectionTitle: inPosition ? 'Diteggiature in posizione' : 'Diteggiature 3 note per corda',

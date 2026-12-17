@@ -37,16 +37,23 @@ pulsante **Copia link dell'esercizio** nel pannello Esercizi produce il link del
 | `accent` | `group`, `beat`, `2`, `3`, `4` | accento |
 | `shift` | `0`–`3` | spostamento dell'accento |
 | `pickup` | `0`–`3` | note in levare |
-| `scope` | `neck`, `strings`, `pattern`, `position`, `chain` | ambito (Dove) |
+| `scope` | `neck`, `strings`, `pattern`, `position`, `chain`, `octave` | ambito (Dove); `octave` = percorso di un'ottava del volume (ADR 0019) |
 | `from`, `to` | `0`–`24` | tasti, per `neck` e `strings` |
 | `strings` | cifre da `1` (Mi cantino) a `6` (Mi grave), es. `65`, `321` | per `strings` |
 | `open` | `0` | esclude le corde a vuoto (`neck`, `strings`) |
 | `pattern` | `1`–`n` | diteggiatura dello strumento per quella scala, per `pattern`: 3NPS, oppure in posizione per pentatoniche e scala blues (ADR 0014) |
 | `fret` | `0`–`20` | tasto di partenza, per `position` |
+| `path` | `6-1`–`2-1`: corda di partenza (`6`–`2`) e numero (`1`–`3`) | percorso del volume, per `octave`, come nelle didascalie delle griglie («Corda 6 · 2»); assente o sconosciuto = il primo |
 | `profile` | `balanced`, `horizontal`, `vertical` | distribuzione (`neck`, `strings`, `position`) |
 | `bpm` | `30`–`300` | tempo |
 
-`start` (`1`–`7`) è comune agli strumenti a note singole ma ha effetto solo negli Arpeggi.
+`start` (`1`–`8`, nota di partenza nell'ordine della formula) è comune agli strumenti a note singole; nello strumento Scale vale dal 16 dicembre 2026 (ADR 0019), per esempio per le discese bebop. Non vale con `ext=full`, `scope=chain` e `scope=octave`.
+
+Esempio di percorso del volume (arpeggio di Sol7, secondo percorso dalla quinta corda):
+
+```text
+arpeggi.html#v=1&chord=7&root=G&preset=lin-updown&scope=octave&path=5-2&bpm=80
+```
 
 Senza `scale` e `root` validi resta la scala corrente e si applicano solo le impostazioni
 dell'esercizio.
@@ -211,7 +218,7 @@ chord-melody.html#v=1&chord=maj7&key=C&ex=tops&fam=drop2&string=1&bpm=60
 `esatonale` `diminuita-semitono-tono` `diminuita-tono-semitono` `aumentata` `aumentata-inversa` ·
 `pentatonica-minore` `pentatonica-maggiore` `pentatonica-minore-6` `pentatonica-minore-7b5`
 `pentatonica-maggiore-b6` `pentatonica-maggiore-b2` `pentatonica-esatonale` ·
-`scala-blues` `bebop-di-dominante` `bebop-maggiore` `bebop-minore` `bebop-minore-3`
+`scala-blues` `bebop-di-dominante` `bebop-maggiore` `bebop-minore` `bebop-minore-3` · `pentatonica-dominante` (ADR 0019, in coda)
 
 Derivano dai nomi del catalogo (`js/theory.js`): `#` diventa `s`, `b` resta `b`, `♮` diventa `n`.
 Rinominare una scala cambia l'identificatore: il vecchio va aggiunto a `LEGACY_SLUGS` in

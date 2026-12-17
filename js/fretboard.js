@@ -31,6 +31,7 @@
    * @param opts     { fretFrom, fretTo: intervallo forzato (tastiera intera);
    *                   cellWidth: larghezza fissa del tasto in px (SVG non ridimensionato);
    *                   path: Set di "corda:tasto" del percorso, gli altri pallini sono attenuati }
+   * Una posizione con `kind` ('root' | 'core' | 'other' | 'passing') segue la legenda del volume.
    */
   function render(pattern, labels, title, opts = {}) {
     const lo = opts.fretFrom ?? pattern.minFret;
@@ -119,6 +120,9 @@
       const cy = stringY(p.string);
       const key = p.string + ':' + p.fret;
       let cls = (p.root ?? p.degree === 0) ? 'dot is-root' : 'dot';
+      // Percorsi del volume (ADR 0019): legenda delle griglie, portanti piene, altri gradi vuoti,
+      // note aggiunte tratteggiate.
+      if (p.kind === 'other' || p.kind === 'passing') cls += ' is-' + p.kind;
       if (opts.path && !opts.path.has(key)) cls += ' is-off';
       const g = el('g', { class: cls, 'data-s': p.string, 'data-f': p.fret });
       g.appendChild(el('circle', { cx, cy, r }));
