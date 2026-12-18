@@ -44,7 +44,7 @@
     poolLabel: 'Scale nel pool',
     // Ciclo delle quarte nell'esercizio (ADR 0021).
     cycle: true,
-    practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: true },
+    practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: true, notesFilter: true },
     view(scale, root) {
       const notes = T.spell(scale, root);
       const entry = atlas[Link.slug(scale.name)];
@@ -59,14 +59,15 @@
       const rootPc = T.pitchClass(root);
       // Riferimento sonoro (ADR 0021): classi di altezza dei gradi portanti dalla fondamentale
       // dell'accordo; senza scheda solo la tonica, per il bordone.
+      // La fondamentale della scala è piena nella legenda ma non sempre è nell'accordo (pentatonica
+      // maggiore ♭2 su A7): conta solo se è un grado portante della scheda.
       const chordRoot = entry ? semis[entry.formula.indexOf(entry.chordRoot)] : 0;
-      const corePcs = entry ? entry.core.map((d) => semis[entry.formula.indexOf(d)]) : [];
-      const above = (s) => (s - chordRoot + 12) % 12;
-      const upper = corePcs.filter((s) => s !== chordRoot).sort((a, b) => above(a) - above(b));
+      const coreKinds = kinds && kinds.map((k, i) => (entry.core.includes(entry.formula[i]) ? 'core' : 'other'));
       const reference = {
         name: chord,
+        what: 'i gradi portanti della scheda del volume',
         rootPc: (rootPc + chordRoot) % 12,
-        chord: entry ? { pcs: [chordRoot, ...upper].map((s) => (rootPc + s) % 12) } : null,
+        chord: entry ? { pcs: G.referencePcs(coreKinds, semis, rootPc, chordRoot) } : null,
       };
       const legend = kinds
         ? `fondamentale in rosso, gradi portanti di ${chord} pieni, altri gradi vuoti${kinds.includes('passing') ? ', note aggiunte tratteggiate' : ''}.`

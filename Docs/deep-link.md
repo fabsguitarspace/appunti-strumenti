@@ -48,7 +48,7 @@ pulsante **Copia link dell'esercizio** nel pannello Esercizi produce il link del
 | `notes` | `core`, `color` | solo Scale (ADR 0021): la linea usa i gradi portanti della scheda, o i portanti più un colore; assente = tutte le note |
 | `color` | `2`–`8` | con `notes=color`: il grado di colore (posizione nella formula, 2 = seconda); non valido o portante = il primo grado di colore |
 | `cycle` | `1` | solo Scale (ADR 0021): ciclo delle quarte, con il loop |
-| `ref` | `root`, `none` | solo Scale (ADR 0021): riferimento sonoro, bordone o nessuno; assente = accordo di riferimento (`chord`), o bordone per le scale senza scheda del volume |
+| `ref` | `root`, `none` | Scale e Arpeggi (ADR 0021): riferimento sonoro, bordone o nessuno; assente = accordo di riferimento (`chord`: gradi portanti per le scale, fondamentale e note guida per gli arpeggi), o bordone senza scheda del volume |
 | `bpm` | `30`–`300` | tempo |
 
 `start` (`1`–`8`, nota di partenza nell'ordine della formula) è comune agli strumenti a note singole; nello strumento Scale vale dal 16 dicembre 2026 (ADR 0019), per esempio per le discese bebop. Non vale con `ext=full`, `scope=chain` e `scope=octave`.

@@ -157,9 +157,21 @@
     return i < 0 ? null : noteLabels[i] + entry.chord;
   }
 
+  /**
+   * Classi di altezza dell'accordo di riferimento (ADR 0021): la fondamentale dell'accordo, poi i
+   * gradi pieni della legenda ('root' e 'core') in salita da lei, trasportati sulla tonica.
+   * @param chordRoot  semitoni della fondamentale dell'accordo dalla tonica (0 di solito)
+   */
+  function referencePcs(kinds, semis, rootPc, chordRoot = 0) {
+    const above = (s) => mod(s - chordRoot, 12);
+    const full = semis.filter((_, i) => kinds[i] === 'root' || kinds[i] === 'core').map((s) => mod(s, 12));
+    const upper = [...new Set(full)].filter((s) => s !== mod(chordRoot, 12)).sort((a, b) => above(a) - above(b));
+    return [mod(chordRoot, 12), ...upper].map((s) => mod(rootPc + s, 12));
+  }
+
   const Guitar = {
     TUNING, STRING_NAMES, MAX_FRET, ATLAS_FRETS, threeNpsPatterns, positionPatterns, atlasPaths,
-    degreeKinds, referenceChord,
+    degreeKinds, referenceChord, referencePcs,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Guitar;

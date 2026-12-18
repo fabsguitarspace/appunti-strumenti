@@ -159,3 +159,40 @@ test('link: filtro dei gradi e ciclo delle quarte, andata e ritorno', () => {
   assert.deepEqual([plain.notes, plain.color, plain.cycle], [undefined, undefined, undefined]);
   assert.equal(L.encodeExercise({ ...base, notes: 'core', color: 3 }).color, undefined);
 });
+
+// ADR 0021, D4: lo strumento Arpeggi riusa legenda e riferimento, con le note guida.
+const C = require('../js/chords.js');
+
+test('Arpeggi: legenda per grado uguale ai percorsi in 12 tonalità; triadi senza scheda', () => {
+  for (const q of C.catalog()) {
+    const e = A.arpeggi[q.id];
+    const semis = C.semitones(q);
+    const kinds = G.degreeKinds(e, semis);
+    if (!e) { assert.equal(kinds, null, q.id); continue; }
+    for (let pc = 0; pc < 12; pc++) {
+      for (const p of G.atlasPaths(e, semis, pc)) {
+        for (const x of p.positions) assert.equal(kinds[x.degree], x.kind, `${q.id} ${pc}`);
+      }
+    }
+  }
+  assert.equal(C.catalog().filter((q) => !A.arpeggi[q.id]).length, 4);
+});
+
+test('Arpeggi: accordo di riferimento = fondamentale e note guida (shell)', () => {
+  const pcsOf = (id, rootPc = 0) => {
+    const q = C.catalog().find((x) => x.id === id);
+    const semis = C.semitones(q);
+    return G.referencePcs(G.degreeKinds(A.arpeggi[id], semis), semis, rootPc);
+  };
+  assert.deepEqual(pcsOf('maj7'), [0, 4, 11]);
+  assert.deepEqual(pcsOf('m7', 2), [2, 5, 0]); // Dm7: Re, Fa, Do
+  assert.deepEqual(pcsOf('9'), [0, 4, 10]); // la nona non è una nota guida
+  assert.deepEqual(pcsOf('6'), [0, 4, 9]);
+  assert.deepEqual(pcsOf('dim7'), [0, 3, 6, 9]);
+  // Scale: la pentatonica maggiore ♭2 in Do suona A7 (La, Do♯, Mi, Sol), non il Do.
+  const sc = T.catalog().find((s) => L.slug(s.name) === 'pentatonica-maggiore-b2');
+  const e = A.scale['pentatonica-maggiore-b2'];
+  const semis = T.semitones(sc);
+  const coreKinds = semis.map((_, i) => (e.core.includes(e.formula[i]) ? 'core' : 'other'));
+  assert.deepEqual(G.referencePcs(coreKinds, semis, 0, 9), [9, 1, 4, 7]);
+});

@@ -1,6 +1,6 @@
 # ADR 0021 — Pratica guidata nello strumento Scale: legenda in ogni ambito, accordo di riferimento, filtro dei gradi
 
-- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18; fasi 2 e 3 attuate e pubblicate il 2026-12-18; Arpeggi da fare (D4)
+- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18; fasi 2 e 3 attuate e pubblicate il 2026-12-18; Arpeggi (D4) attuato e pubblicato il 2026-12-18
 - Data: 2026-12-18
 - Analisi: [Appunti di Pratica, analisi 029](../../appunti-pratica/Docs/analisi/029-pratica-guidata-scale.md);
   revisione del capitolo Scale del 16 dicembre 2026, punto C2
@@ -96,6 +96,18 @@ già una linea sopra una base.
   scheduler con durate diverse e ritorno al primo, link). In Pratica `test_strumenti_links`
   controlla che `notes` e `color` siano usati solo su scale con scheda e su gradi di colore.
 - Volume: cinque esercizi pronti per il «Come studiare» nel capitolo 11, con rimando dal capitolo 4.
+
+## Attuazione per lo strumento Arpeggi (2026-12-18, D4)
+
+- Legenda in ogni ambito: `arpeggi.js` passa `kinds` (da `degreeKinds` sulle voci arpeggi
+  dell'atlante): fondamentale, note guida piene, quinta e nona vuote, in diagrammi, tastiera
+  dell'esercizio e note dell'arpeggio.
+- Riferimento: accordo = fondamentale e note guida (shell, per esempio Do–Mi–Si per Cmaj7, tutte e
+  quattro le note per °7), con `G.referencePcs(kinds, semis, rootPc, chordRoot)`, che ora usa anche
+  lo strumento Scale. Le quattro triadi non hanno scheda: solo bordone (D3).
+- Il filtro dei gradi e il ciclo delle quarte restano solo nello strumento Scale (`notesFilter` nella
+  configurazione del pannello, `cycle` nella definizione dello strumento).
+- Test: `tests/reference.test.js` (legenda degli arpeggi in 12 tonalità, triadi, shell).
 
 ## Alternative scartate
 

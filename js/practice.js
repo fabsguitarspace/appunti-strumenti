@@ -194,7 +194,7 @@
    * di colore scelto; null (tutte) senza scheda o con «Tutte».
    */
   function degreeFilter(kinds) {
-    if (!kinds || settings.notes === 'all') return null;
+    if (!kinds || !cfg.notesFilter || settings.notes === 'all') return null;
     const core = kinds.map((k, i) => (k === 'root' || k === 'core' ? i : -1)).filter((i) => i >= 0);
     if (settings.notes === 'core') return core;
     return [...core, colorDegree(kinds)].sort((a, b) => a - b);
@@ -429,7 +429,7 @@
     const startAt = canStart && s.startDegree < mounted.semis.length ? s.startDegree : 0;
     const starts = mounted.degreeLabels.map((_, d) => [String(d), d === 0 ? `Fondamentale (${labelFor(0)})` : labelFor(d)]);
     // Filtro dei gradi (ADR 0021): solo per le scale con una scheda del volume.
-    const kinds = mounted.kinds;
+    const kinds = cfg.notesFilter ? mounted.kinds : null;
     const filter = kinds ? s.notes : 'all';
     const colors = kinds ? kinds.map((k, i) => [String(i), labelFor(i), k]).filter(([, , k]) => k === 'other' || k === 'passing') : [];
     const color = kinds ? colorDegree(kinds) : null;
@@ -538,8 +538,8 @@
     return axis('opzioni', 'Opzioni', sum.join(' · '),
       r && segmented('ref', 'Riferimento', refList, refValue, (v) => change((st) => { st.ref = v; })),
       r && h('p', { class: 'muted small' }, refChord
-        ? `Sotto la scala suona ${refChord}, i gradi portanti della scheda del volume, tenuto per tutta la battuta; il bordone suona solo la fondamentale dell'accordo.`
-        : 'Questa scala non ha una scheda nel volume: come riferimento suona la tonica (bordone).'),
+        ? `Sotto l'esercizio suona ${refChord}, ${r.what || 'le note piene della legenda'}, tenuto per tutta la battuta; il bordone suona solo la fondamentale dell'accordo.`
+        : 'Questa collezione non ha una scheda nel volume: come riferimento suona la fondamentale (bordone).'),
       r && refValue !== 'none' && h('div', { class: 'field-row' },
         range('volref', 'Volume riferimento', s.volRef,
           (v) => { settings.volRef = v; save(); transport.setVolumes({ study: v, bass: v }); })),
