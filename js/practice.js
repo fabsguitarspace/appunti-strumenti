@@ -9,7 +9,7 @@
   'use strict';
 
   const T = root.Theory;
-  const { Pool, Presets, Fretboard, TabLayout, TabRender, Transport, Events, Link } = root;
+  const { Pool, Presets, Fretboard, TabLayout, TabRender, Transport, Events, Link, Reference } = root;
 
   /** Configurazione dello strumento: vedi `configure`. */
   let cfg = { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: false };
@@ -33,6 +33,9 @@
   /** Ambiti senza estensione né nota di partenza: percorsi fissi. */
   const fixedPath = (kind) => kind === 'chain' || kind === 'octave';
   const PROFILES = [['balanced', 'Bilanciata'], ['horizontal', 'Orizzontale'], ['vertical', 'Verticale']];
+  // Riferimento sonoro (ADR 0021). Senza js/exercises/reference.js (pagina vecchia in cache) lo
+  // strumento funziona lo stesso, senza riferimento.
+  const REF_MODES = Reference ? Reference.MODES : ['chord', 'root', 'none'];
   const label = (list, v) => (list.find(([k]) => k === String(v)) || [null, ''])[1];
 
   // ------------------------------------------------------------ Impostazioni
@@ -48,6 +51,9 @@
     countIn: true,
     volNotes: 0.8,
     volClick: 0.6,
+    // Riferimento sonoro dello strumento Scale (ADR 0021): accordo, bordone o nessuno.
+    ref: 'chord',
+    volRef: 0.5,
     trainer: { on: false, step: 5, every: 2, max: 160 },
     views: { neck: true, tab: true, degrees: true },
   });
@@ -74,6 +80,7 @@
     out.profile = oneOf(PROFILES, out.profile, base.profile);
     out.scope.kind = oneOf(SCOPES, out.scope.kind, base.scope.kind);
     out.bpm = clampBpm(out.bpm);
+    out.ref = REF_MODES.includes(out.ref) ? out.ref : base.ref;
     return out;
   }
 
@@ -100,7 +107,8 @@
   let lastTabWidth = 0;
 
   const transport = Transport.create({
-    options: () => settings,
+    // Accordo sulla parte 'study', bordone sulla parte 'bass': un solo volume per il riferimento.
+    options: () => ({ ...settings, volStudy: settings.volRef, volBass: settings.volRef }),
     onBpm: (bpm) => { settings.bpm = bpm; save(); },
     onPlayClick: () => togglePlay(),
     onHighlight: (ev) => highlight(ev),
@@ -238,7 +246,20 @@
     if (!mounted) return;
     const ex = getExercise();
     if (!ex.events.length) return;
-    transport.start(ex, 'exercise');
+    transport.start(withReference(ex), 'exercise');
+  }
+
+  /**
+   * Esercizio con il riferimento sonoro sotto la linea (ADR 0021): gli eventi dell'accordo o del
+   * bordone si aggiungono solo per suonare; tablatura, tastiera e gradi restano quelli della linea.
+   */
+  function withReference(ex) {
+    const r = mounted.reference;
+    if (!r || !Reference) return ex;
+    const midis = ex.events.flatMap(Events.notesOf).map((n) => n.midi);
+    const ref = { mode: settings.ref, chord: r.chord, rootPc: r.rootPc, below: midis.length ? Math.min(...midis) : null };
+    const extra = Reference.events(ref, ex.lengthBeats);
+    return extra.length ? { ...ex, events: [...ex.events, ...extra] } : ex;
   }
 
   /** Ascolto rapido di una diteggiatura: lineare su e giù, ottavi, senza metronomo. */
@@ -410,6 +431,12 @@
     const s = settings;
     const tr = s.trainer;
     const sum = [s.metronome ? 'Metronomo' : 'Senza metronomo', s.loop ? 'loop' : 'una volta'];
+    // Riferimento sonoro (ADR 0021): senza scheda del volume solo il bordone (D3).
+    const r = Reference && mounted && mounted.reference;
+    const refChord = r && r.chord ? r.name : null;
+    const refList = [...(refChord ? [['chord', 'Accordo']] : []), ['root', 'Bordone'], ['none', 'Nessuno']];
+    const refValue = !refChord && s.ref === 'chord' ? 'root' : s.ref;
+    if (r && refValue !== 'none') sum.unshift(refValue === 'chord' ? refChord : 'bordone');
     if (tr.on && s.loop) sum.push(`trainer +${tr.step}`);
     const num = (id, text, value, min, max, step, onChange) => {
       const input = h('input', { type: 'number', id: 'pr-' + id, 'data-ctl': id, min, max, step, value, inputmode: 'numeric' });
@@ -422,6 +449,13 @@
       return h('label', { class: 'field', for: 'pr-' + id }, h('span', { class: 'field-label' }, text), input);
     };
     return axis('opzioni', 'Opzioni', sum.join(' · '),
+      r && segmented('ref', 'Riferimento', refList, refValue, (v) => change((st) => { st.ref = v; })),
+      r && h('p', { class: 'muted small' }, refChord
+        ? `Sotto la scala suona ${refChord}, i gradi portanti della scheda del volume, tenuto per tutta la battuta; il bordone suona solo la fondamentale dell'accordo.`
+        : 'Questa scala non ha una scheda nel volume: come riferimento suona la tonica (bordone).'),
+      r && refValue !== 'none' && h('div', { class: 'field-row' },
+        range('volref', 'Volume riferimento', s.volRef,
+          (v) => { settings.volRef = v; save(); transport.setVolumes({ study: v, bass: v }); })),
       h('div', { class: 'toggles' },
         toggle('metronome', 'Metronomo', s.metronome, (v) => change((st) => { st.metronome = v; })),
         toggle('loop', 'Ripeti (loop)', s.loop, (v) => change((st) => { st.loop = v; })),

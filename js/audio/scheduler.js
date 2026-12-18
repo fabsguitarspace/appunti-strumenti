@@ -124,7 +124,8 @@
           const ev = events[idx];
           const when = beatToTime(nb);
           deps.onNote(ev, when, ev.dur * 60 / anchor.bpm);
-          visual.push({ when, ev });
+          // Riferimento sonoro (ADR 0021): suona ma non si evidenzia.
+          if (ev.visual !== false) visual.push({ when, ev });
           idx++;
         } else {
           // Click: count-in sempre, poi solo con il metronomo attivo.

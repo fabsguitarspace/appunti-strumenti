@@ -1,6 +1,6 @@
 # ADR 0021 — Pratica guidata nello strumento Scale: legenda in ogni ambito, accordo di riferimento, filtro dei gradi
 
-- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18, fasi 2 e 3 da fare
+- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18; fase 2 attuata e pubblicata il 2026-12-18; fase 3 da fare
 - Data: 2026-12-18
 - Analisi: [Appunti di Pratica, analisi 029](../../appunti-pratica/Docs/analisi/029-pratica-guidata-scale.md);
   revisione del capitolo Scale del 16 dicembre 2026, punto C2
@@ -56,6 +56,26 @@ già una linea sopra una base.
 - Test: `tests/atlas.test.js` (legenda uguale ai percorsi in 12 tonalità, gradi portanti e note
   aggiunte della scheda, 17 scale senza scheda, sigle in varie tonalità); in Pratica
   `test_atlas_export` (campi nuovi coerenti con i tipi delle note).
+
+## Attuazione della fase 2 (2026-12-18)
+
+- `js/exercises/reference.js` (puro): `voicing(pcs, below)` mette la fondamentale dell'accordo in
+  basso (dal Fa 41 al Mi 52, mai una corda a vuoto) e le altre classi in salita, ciascuna la prima
+  sopra la precedente; sceglie la fondamentale più alta con la voce acuta sotto la nota più grave
+  della linea, altrimenti la più bassa. `bassMidi` mette il bordone tra La 33 e Sol♯ 44.
+  `events(ref, lengthBeats)` dà un evento per battuta, tenuto (l'ultima può essere più corta).
+- `practice.js`: opzione «Riferimento» (Accordo · Bordone · Nessuno) nell'asse Opzioni, con
+  «Volume riferimento» (un solo volume per le parti `study` e `bass`); `withReference` aggiunge gli
+  eventi solo all'avvio dell'esercizio, non negli ascolti rapidi di diteggiature e percorsi.
+  Tablatura, tastiera e sequenza dei gradi restano quelle della linea; lo scheduler non mette gli
+  eventi `visual: false` nella coda visiva. Senza scheda l'opzione offre Bordone e Nessuno.
+- Lo strumento Arpeggi non mostra l'opzione (nessun `reference` dalla vista).
+- Link: `ref=root` o `ref=none`; l'accordo, predefinito, non si scrive.
+- **Da ascoltare**: con la linea che parte dalla 6ª corda (tasti 1–8) l'accordo non può stare
+  tutto sotto la linea senza scendere sotto il Fa 41; suona nello stesso registro della prima
+  ottava della linea.
+- Test: `tests/reference.test.js` (voicing nelle 12 tonalità, eventi e parti, accordo di ogni
+  scheda uguale alle classi dei gradi portanti, coda visiva dello scheduler, link).
 
 ## Alternative scartate
 

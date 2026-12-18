@@ -53,6 +53,19 @@
       // Legenda e accordo di riferimento della scheda del volume (ADR 0021); null per le altre scale.
       const kinds = G.degreeKinds(entry, T.semitones(scale));
       const chord = G.referenceChord(entry, noteLabels);
+      const semis = T.semitones(scale);
+      const rootPc = T.pitchClass(root);
+      // Riferimento sonoro (ADR 0021): classi di altezza dei gradi portanti dalla fondamentale
+      // dell'accordo; senza scheda solo la tonica, per il bordone.
+      const chordRoot = entry ? semis[entry.formula.indexOf(entry.chordRoot)] : 0;
+      const corePcs = entry ? entry.core.map((d) => semis[entry.formula.indexOf(d)]) : [];
+      const above = (s) => (s - chordRoot + 12) % 12;
+      const upper = corePcs.filter((s) => s !== chordRoot).sort((a, b) => above(a) - above(b));
+      const reference = {
+        name: chord,
+        rootPc: (rootPc + chordRoot) % 12,
+        chord: entry ? { pcs: [chordRoot, ...upper].map((s) => (rootPc + s) % 12) } : null,
+      };
       const legend = kinds
         ? `fondamentale in rosso, gradi portanti di ${chord} pieni, altri gradi vuoti${kinds.includes('passing') ? ', note aggiunte tratteggiate' : ''}.`
         : 'tonica in rosso.';
@@ -65,6 +78,7 @@
         details: [['Formula', T.formula(scale, true)], ['Struttura', T.stepPattern(scale)], ['Note', notes.length],
           ...(chord ? [['Accordo di riferimento', chord]] : [])],
         kinds,
+        reference,
         semis: T.semitones(scale),
         patterns: inPosition
           ? G.positionPatterns(T.semitones(scale), T.pitchClass(root))

@@ -361,6 +361,7 @@
       key: `${p[K]}:${p.root.letter}:${p.root.accidental}`,
       item, root: p.root,
       semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns, atlas: atlas || [], kinds: v.kinds || null,
+      reference: v.reference || null,
       degreeLabels: v.degreeLabels, noteLabels: v.noteLabels,
       rootPc: T.pitchClass(p.root),
       labelMode: state.dotLabel,

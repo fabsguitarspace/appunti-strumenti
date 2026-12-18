@@ -92,6 +92,8 @@
     if (sc.kind === 'position') p.fret = sc.fret;
     if (sc.kind === 'octave' && sc.path) p.path = sc.path;
     if (sc.kind === 'neck' || sc.kind === 'strings' || sc.kind === 'position') p.profile = s.profile;
+    // Riferimento sonoro dello strumento Scale (ADR 0021): l'accordo è il predefinito.
+    if (s.ref === 'root' || s.ref === 'none') p.ref = s.ref;
     p.bpm = s.bpm;
     return p;
   }
@@ -120,6 +122,7 @@
     if (p.fret !== undefined) scope.fret = int(p.fret, 0, 20);
     if (p.path !== undefined && /^[2-6]-[1-3]$/.test(p.path)) scope.path = p.path;
     if (p.profile) out.profile = p.profile;
+    if (p.ref === 'chord' || p.ref === 'root' || p.ref === 'none') out.ref = p.ref;
     if (p.bpm !== undefined) out.bpm = int(p.bpm, 1, 999);
     for (const k of Object.keys(scope)) if (scope[k] === undefined) delete scope[k];
     for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];

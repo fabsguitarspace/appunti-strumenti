@@ -72,9 +72,10 @@ events.js (Events.notesOf: note di un evento, singole o simultanee)  link.js (Li
 | `exercises/rhythm.js` | celle, swing, accenti, levare, ripetute → eventi in battiti (tick interi) | sì |
 | `exercises/fingering.js` | Viterbi con finestra della mano e profili → corda e tasto | sì |
 | `exercises/presets.js` | cataloghi per strumento (`Presets`, `Presets.ARPEGGI`, `makeCatalog`, [esercizi.md](esercizi.md)) e pipeline `build()` | sì |
+| `exercises/reference.js` | riferimento sonoro dello strumento Scale (`Reference`, ADR 0021): voicing stretto dell'accordo di riferimento (parte `study`) o bordone (parte `bass`), una battuta per evento, `visual: false`; si aggiunge alla linea solo per suonare | sì |
 | `audio/ks.js` | buffer Karplus-Strong esteso: pizzico, perdita per altezza, allpass frazionario, due polarizzazioni | sì |
 | `audio/ep.js` | buffer del piano elettrico morbido in FM, stessa sintesi del soundfont dei volumi (ADR 0017) | sì |
-| `audio/scheduler.js` | lookahead, loop, count-in, metronomo (anche sul 2 e 4, solo 4, «e» del 2 e del 4: `METRO`, ADR 0016), trainer, coda visiva | sì (clock finto) |
+| `audio/scheduler.js` | lookahead, loop, count-in, metronomo (anche sul 2 e 4, solo 4, «e» del 2 e del 4: `METRO`, ADR 0016), trainer, coda visiva (senza gli eventi `visual: false`) | sì (clock finto) |
 | `audio/engine.js` | AudioContext, timbro (`setTimbre`: chitarra o piano elettrico, ADR 0017), cache delle voci (strati di velocity, varianti alternate), cassa armonica o equalizzazione del piano e riverbero, bus e volumi per parte (`comp`, `bass`, `study`, `melody`; ADR 0013, ADR 0018; `melody` smorza insieme a `comp`), volume generale sul master (`setMaster`), smorzamento per parte e corda, click | no |
 | `tab/layout.js` | battute, a capo, travature, gironi, anacrusi; note impilate; tab ASCII | sì |
 | `tab/render.js` | SVG della tablatura | no |
@@ -150,6 +151,7 @@ salvate; gli strumenti nuovi useranno `gsp:<strumento>:v1`.
 <script src="js/exercises/rhythm.js"></script>
 <script src="js/exercises/fingering.js"></script>
 <script src="js/exercises/presets.js"></script>
+<script src="js/exercises/reference.js"></script>
 <script src="js/tab/layout.js"></script>
 <script src="js/tab/render.js"></script>
 <script src="js/audio/ks.js"></script>

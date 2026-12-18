@@ -45,6 +45,7 @@ pulsante **Copia link dell'esercizio** nel pannello Esercizi produce il link del
 | `fret` | `0`–`20` | tasto di partenza, per `position` |
 | `path` | `6-1`–`2-1`: corda di partenza (`6`–`2`) e numero (`1`–`3`) | percorso del volume, per `octave`, come nelle didascalie delle griglie («Corda 6 · 2»); assente o sconosciuto = il primo |
 | `profile` | `balanced`, `horizontal`, `vertical` | distribuzione (`neck`, `strings`, `position`) |
+| `ref` | `root`, `none` | solo Scale (ADR 0021): riferimento sonoro, bordone o nessuno; assente = accordo di riferimento (`chord`), o bordone per le scale senza scheda del volume |
 | `bpm` | `30`–`300` | tempo |
 
 `start` (`1`–`8`, nota di partenza nell'ordine della formula) è comune agli strumenti a note singole; nello strumento Scale vale dal 16 dicembre 2026 (ADR 0019), per esempio per le discese bebop. Non vale con `ext=full`, `scope=chain` e `scope=octave`.
