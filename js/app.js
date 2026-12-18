@@ -17,6 +17,7 @@
  *                usano parametri diversi (Chord melody: `prog` o `chord`, ADR 0018); al posto di linkKey
  *   linkParams(item, slug) facoltativo: parametri del link per l'elemento, al posto di { linkKey: slug }
  *   bestRoots(item, pc)   nomi ammessi della tonica
+ *   cycle                 facoltativo: ciclo delle quarte nell'esercizio (Scale, ADR 0021)
  *   title(item, root)     titolo mostrato
  *   poolLabel             es. 'Scale nel pool'
  *   practice              configurazione del pannello Esercizi (configure del pannello)
@@ -362,6 +363,7 @@
       item, root: p.root,
       semis: v.semis, rootOnce: !!v.rootOnce, patterns: v.patterns, atlas: atlas || [], kinds: v.kinds || null,
       reference: v.reference || null,
+      cycle: def.cycle ? cycleOf(p) : null,
       degreeLabels: v.degreeLabels, noteLabels: v.noteLabels,
       rootPc: T.pitchClass(p.root),
       labelMode: state.dotLabel,
@@ -371,6 +373,30 @@
       patternScope: v.patternScope,
       link: { ...(def.linkParams ? def.linkParams(item, slugs[p[K]]) : { [def.linkKey]: slugs[p[K]] }), [ROOT_PARAM]: Link.noteParam(p.root) },
     });
+  }
+
+  /**
+   * Ciclo delle quarte (ADR 0021): `at(pc)` dà il contesto dell'esercizio nella tonica pc, con lo
+   * stesso nome che le darebbe un'estrazione; `show(pc)` la mostra senza toccare la cronologia.
+   */
+  function cycleOf(p) {
+    const item = items[p[K]];
+    const rootAt = (pc) => def.bestRoots(item, pc)[0];
+    return {
+      at(pc) {
+        const w = def.view(item, rootAt(pc));
+        return {
+          semis: w.semis, rootPc: pc, patterns: w.patterns, atlas: (w.atlas && w.atlas.length ? w.atlas : []),
+          rootOnce: !!w.rootOnce, kinds: w.kinds || null, reference: w.reference || null,
+        };
+      },
+      show(pc) {
+        if (!state.current || state.current[K] !== p[K]) return;
+        state.current = { ...state.current, root: rootAt(pc) };
+        save();
+        renderResult();
+      },
+    };
   }
 
   // ------------------------------------------------------------ Cronologia

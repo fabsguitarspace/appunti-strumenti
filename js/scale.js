@@ -42,6 +42,8 @@
     bestRoots: (scale, pc) => T.bestRoots(scale, pc),
     title: (scale, root) => `${T.noteToString(root, true)} ${T.prettify(scale.name)}`,
     poolLabel: 'Scale nel pool',
+    // Ciclo delle quarte nell'esercizio (ADR 0021).
+    cycle: true,
     practice: { storageKey: 'gsp:practice:v1', catalog: Presets, patternScope: 'Diteggiatura 3NPS', start: true },
     view(scale, root) {
       const notes = T.spell(scale, root);

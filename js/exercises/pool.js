@@ -14,10 +14,14 @@
   /**
    * Contesto della scala o dell'arpeggio: semitoni dei gradi (classi di altezza dalla tonica),
    * classe di altezza della tonica e diteggiature. `rootOnce` (arpeggi estesi): la fondamentale
-   * suona una volta sola e sopra è sostituita dalla nona (vedi pitchPool).
+   * suona una volta sola e sopra è sostituita dalla nona (vedi pitchPool). `degrees` (ADR 0021,
+   * filtro dei gradi): indici dei gradi che la linea può usare; null = tutti.
    */
   function context(semis, rootPc, patterns, opts = {}) {
-    return { semis, rootPc, patterns: patterns || [], rootOnce: !!opts.rootOnce, atlas: opts.atlas || [] };
+    return {
+      semis, rootPc, patterns: patterns || [], rootOnce: !!opts.rootOnce, atlas: opts.atlas || [],
+      degrees: Array.isArray(opts.degrees) && opts.degrees.length ? opts.degrees : null,
+    };
   }
 
   /** Indice di grado di una nota MIDI nella scala, oppure -1. */
@@ -134,6 +138,8 @@
       const anchor = extension === 'full' || start === 0 ? list.find((m) => degreeOf(m, ctx) === 0) : undefined;
       list = list.filter((m) => (degreeOf(m, ctx) === 0 ? m === anchor : m !== anchor + second));
     }
+    // Filtro dei gradi (ADR 0021): dopo l'estensione, così le ottave restano quelle dell'ambito.
+    if (ctx.degrees) list = list.filter((m) => ctx.degrees.includes(degreeOf(m, ctx)));
     const pool = list.map((midi, k) => ({ k, midi, degree: degreeOf(midi, ctx) }));
     pool.truncated = truncated;
     return pool;

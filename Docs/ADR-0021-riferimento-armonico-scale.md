@@ -1,6 +1,6 @@
 # ADR 0021 — Pratica guidata nello strumento Scale: legenda in ogni ambito, accordo di riferimento, filtro dei gradi
 
-- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18; fase 2 attuata e pubblicata il 2026-12-18; fase 3 da fare
+- Stato: Accettato (2026-12-18, dall'autore; decisioni D1–D4 del 2026-12-18); fase 1 attuata e pubblicata il 2026-12-18; fasi 2 e 3 attuate e pubblicate il 2026-12-18; Arpeggi da fare (D4)
 - Data: 2026-12-18
 - Analisi: [Appunti di Pratica, analisi 029](../../appunti-pratica/Docs/analisi/029-pratica-guidata-scale.md);
   revisione del capitolo Scale del 16 dicembre 2026, punto C2
@@ -76,6 +76,26 @@ già una linea sopra una base.
   ottava della linea.
 - Test: `tests/reference.test.js` (voicing nelle 12 tonalità, eventi e parti, accordo di ogni
   scheda uguale alle classi dei gradi portanti, coda visiva dello scheduler, link).
+
+## Attuazione della fase 3 (2026-12-18)
+
+- **Filtro dei gradi**: `Pool.context(…, { degrees })` e `pitchPool` tengono solo i gradi ammessi,
+  dopo l'estensione. Nel pannello, asse Cosa, «Note»: Tutte · Gradi portanti (fondamentale e
+  `core`) · Portanti + un colore, con «Grado di colore» fra gli altri gradi e le note aggiunte (il
+  primo, se la scelta non vale per la scala). Solo per le scale con scheda.
+- **Ciclo delle quarte**: `Reference.fourths(rootPc)` dà le dodici toniche. Il guscio (`cycle` nella
+  definizione dello strumento, solo Scale) offre `at(pc)` (contesto nella tonica pc, con il nome
+  di `bestRoots`) e `show(pc)` (la mostra senza toccare la cronologia). `practice.js` costruisce i
+  dodici esercizi con le stesse impostazioni; lo scheduler riceve `next(iter)` e suona i giri uno
+  dopo l'altro anche se hanno durate diverse; al primo evento di un giro la pagina passa alla sua
+  tonica e il pannello si rimonta senza fermare la riproduzione. Opzione «Ciclo delle quarte (con
+  il loop)»; se l'esercizio non entra nell'ambito in una delle tonalità, un messaggio.
+- Link: `notes=core|color`, `color` (grado da 1, solo con `notes=color`), `cycle=1`; i valori
+  predefiniti non si scrivono.
+- Test: `tests/reference.test.js` (filtro su tutte le schede, toniche del ciclo, giri dello
+  scheduler con durate diverse e ritorno al primo, link). In Pratica `test_strumenti_links`
+  controlla che `notes` e `color` siano usati solo su scale con scheda e su gradi di colore.
+- Volume: cinque esercizi pronti per il «Come studiare» nel capitolo 11, con rimando dal capitolo 4.
 
 ## Alternative scartate
 

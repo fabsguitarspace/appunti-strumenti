@@ -86,3 +86,76 @@ test('accordo di riferimento: sigla dello strumento uguale alla fondamentale dei
   const names = T.spell(sc, T.note(0, 0)).map((n) => T.noteToString(n, true));
   assert.equal(G.referenceChord(A.scale['pentatonica-maggiore-b2'], names), 'A7(♯9)');
 });
+
+// ADR 0021, fase 3: filtro dei gradi e ciclo delle quarte.
+const Pool = require('../js/exercises/pool.js');
+
+test('filtro dei gradi: con «gradi portanti» la linea usa solo fondamentale e portanti', () => {
+  const scales = new Map(T.catalog().map((s) => [L.slug(s.name), s]));
+  for (const [id, e] of Object.entries(A.scale)) {
+    const sc = scales.get(id);
+    const semis = T.semitones(sc);
+    const kinds = G.degreeKinds(e, semis);
+    const core = kinds.map((k, i) => (k === 'root' || k === 'core' ? i : -1)).filter((i) => i >= 0);
+    for (const pc of [0, 7]) {
+      const ctx = Pool.context(semis, pc, G.threeNpsPatterns(sc, pc), { degrees: core });
+      const ex = Presets.build(ctx, { presetId: 'lin-updown', scope: { kind: 'position', fret: 5 }, extension: 'full' });
+      assert.ok(ex.events.length, id);
+      const used = new Set(ex.pool.map((q) => q.degree));
+      assert.deepEqual([...used].sort((a, b) => a - b), core, `${id} ${pc}`);
+      // Con un grado di colore: i portanti più quel grado.
+      const color = kinds.findIndex((k) => k === 'other' || k === 'passing');
+      if (color > 0) {
+        const c2 = Pool.context(semis, pc, [], { degrees: [...core, color] });
+        const pool = Pool.pitchPool({ kind: 'neck', fretFrom: 1, fretTo: 12 }, c2);
+        assert.deepEqual([...new Set(pool.map((q) => q.degree))].sort((a, b) => a - b), [...core, color].sort((a, b) => a - b), id);
+      }
+    }
+  }
+  // Senza filtro il pool non cambia.
+  const maj = T.catalog()[0];
+  const all = Pool.pitchPool({ kind: 'neck', fretFrom: 1, fretTo: 12 }, Pool.context(T.semitones(maj), 0, []));
+  assert.equal(new Set(all.map((q) => q.degree)).size, 7);
+});
+
+test('ciclo delle quarte: dodici toniche diverse, una quarta l\'una dall\'altra, poi di nuovo la prima', () => {
+  for (let pc = 0; pc < 12; pc++) {
+    const f = R.fourths(pc);
+    assert.equal(f.length, 12);
+    assert.equal(new Set(f).size, 12);
+    assert.equal(f[0], pc);
+    for (let k = 1; k <= 12; k++) assert.equal(f[k % 12], mod(f[k - 1] + 5, 12));
+  }
+  assert.deepEqual(R.fourths(0).slice(0, 4), [0, 5, 10, 3]); // Do, Fa, Si♭, Mi♭
+});
+
+test('scheduler: giri diversi con next(iter), senza pause, e ritorno al primo dopo dodici', () => {
+  let t = 0;
+  const heard = [];
+  const s = Scheduler.create({
+    now: () => t, setTimer: () => 0, clearTimer: () => {}, startDelay: 0, lookahead: 200,
+    onNote: (e, when) => heard.push([e.cycle, +when.toFixed(3)]),
+  });
+  const keys = R.fourths(0).map((pc, k) => ({
+    events: [{ beat: 0, dur: 1, string: 0, fret: 1, midi: 41 + pc, cycle: k }, { beat: 1, dur: 1, string: 0, fret: 2, midi: 42 + pc, cycle: k }],
+    lengthBeats: k % 2 ? 2 : 4, // durate diverse per giro
+  }));
+  s.start(keys[0].events, { bpm: 60, countIn: false, metronome: false, loop: true, lengthBeats: 4, next: (it) => keys[it % 12] });
+  t = 1;
+  s.stop();
+  const starts = heard.filter((_, i) => i % 2 === 0);
+  assert.deepEqual(starts.slice(0, 13).map((h) => h[0]), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]);
+  // Inizio di ogni giro = somma delle durate dei giri precedenti (4, 2, 4, 2 …).
+  assert.deepEqual(starts.slice(0, 4).map((h) => h[1]), [0, 4, 6, 10]);
+});
+
+test('link: filtro dei gradi e ciclo delle quarte, andata e ritorno', () => {
+  const base = { ...Presets.DEFAULTS, bpm: 80, scope: { ...Presets.DEFAULTS.scope } };
+  const enc = L.encodeExercise({ ...base, notes: 'color', color: 3, cycle: true });
+  assert.deepEqual([enc.notes, enc.color, enc.cycle], ['color', 4, 1]);
+  const back = L.decodeExercise(L.parse(L.build(enc)).params);
+  assert.deepEqual([back.notes, back.color, back.cycle], ['color', 3, true]);
+  const plain = L.encodeExercise({ ...base, notes: 'all', cycle: false });
+  assert.deepEqual([plain.notes, plain.color, plain.cycle], [undefined, undefined, undefined]);
+  assert.equal(L.encodeExercise({ ...base, notes: 'core', color: 3 }).color, undefined);
+});

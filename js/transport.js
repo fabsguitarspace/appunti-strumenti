@@ -210,7 +210,7 @@
       const full = mode === 'exercise';
       // Le parti 'bass' e 'study' (Progressioni, ADR 0013) hanno volumi propri, se lo strumento li prevede.
       AudioEngine.setVolumes({ notes: o.volNotes, click: o.volClick, bass: o.volBass, study: o.volStudy, melody: o.volMelody });
-      AudioEngine.prepare(Events.midisOf(ex.events));
+      AudioEngine.prepare(ex.midis || Events.midisOf(ex.events));
       const bpm0 = o.bpm;
       const tr = o.trainer;
       sched.start(ex.events, {
@@ -222,6 +222,7 @@
         meter: 4,
         lengthBeats: ex.lengthBeats,
         pickupBeats: ex.pickupBeats,
+        next: full && o.loop && ex.next ? ex.next : null,
         tempoAt: full && o.loop && tr.on
           ? (it) => Math.min(Math.max(bpm0, tr.max), bpm0 + tr.step * Math.floor(it / Math.max(1, tr.every)))
           : null,

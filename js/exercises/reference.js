@@ -1,7 +1,8 @@
 /**
- * Riferimento sonoro dello strumento Scale (ADR 0021, punto 3): eventi dell'accordo di riferimento
+ * Pratica guidata dello strumento Scale (ADR 0021). Riferimento sonoro (punto 3): eventi dell'accordo di riferimento
  * o del bordone, da suonare sotto la linea della scala. La linea non cambia: questi eventi si
- * aggiungono solo al momento di suonare. Modulo puro: niente DOM, caricabile da Node.
+ * aggiungono solo al momento di suonare. Ciclo delle quarte (punto 5): le toniche dei dodici giri.
+ * Modulo puro: niente DOM, caricabile da Node.
  */
 (function (root) {
   'use strict';
@@ -73,7 +74,15 @@
     return out;
   }
 
-  const Reference = { MODES, voicing, bassMidi, events };
+  /**
+   * Ciclo delle quarte (ADR 0021, punto 5): le dodici toniche dalla tonica data, ciascuna una
+   * quarta sopra la precedente; dopo dodici giri si torna al punto di partenza.
+   */
+  function fourths(rootPc) {
+    return Array.from({ length: 12 }, (_, k) => mod(rootPc + 5 * k, 12));
+  }
+
+  const Reference = { MODES, voicing, bassMidi, events, fourths };
 
   if (isNode) module.exports = Reference;
   else root.Reference = Reference;

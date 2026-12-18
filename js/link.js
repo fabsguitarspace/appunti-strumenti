@@ -94,6 +94,10 @@
     if (sc.kind === 'neck' || sc.kind === 'strings' || sc.kind === 'position') p.profile = s.profile;
     // Riferimento sonoro dello strumento Scale (ADR 0021): l'accordo è il predefinito.
     if (s.ref === 'root' || s.ref === 'none') p.ref = s.ref;
+    // Filtro dei gradi e ciclo delle quarte (ADR 0021); `color` è il grado da 1 (2 = seconda).
+    if (s.notes === 'core' || s.notes === 'color') p.notes = s.notes;
+    if (s.notes === 'color' && Number.isInteger(s.color) && s.color > 0) p.color = s.color + 1;
+    if (s.cycle) p.cycle = 1;
     p.bpm = s.bpm;
     return p;
   }
@@ -123,6 +127,9 @@
     if (p.path !== undefined && /^[2-6]-[1-3]$/.test(p.path)) scope.path = p.path;
     if (p.profile) out.profile = p.profile;
     if (p.ref === 'chord' || p.ref === 'root' || p.ref === 'none') out.ref = p.ref;
+    if (p.notes === 'all' || p.notes === 'core' || p.notes === 'color') out.notes = p.notes;
+    if (p.color !== undefined) { const c = int(p.color, 2, 8); if (c) out.color = c - 1; }
+    if (p.cycle !== undefined) out.cycle = p.cycle === '1';
     if (p.bpm !== undefined) out.bpm = int(p.bpm, 1, 999);
     for (const k of Object.keys(scope)) if (scope[k] === undefined) delete scope[k];
     for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];

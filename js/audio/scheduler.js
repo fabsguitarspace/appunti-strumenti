@@ -25,6 +25,7 @@
   /**
    * @param deps {
    *   now(): secondi,  setTimer(fn, ms), clearTimer(id),
+   *   (opzione `next(iter)`: { events, lengthBeats } dei giri successivi al primo, con il loop)
    *   onNote(ev, when, dur),  onClick(when, downbeat),  onEnd(),  onTempo(bpm),
    *   lookahead = 0.12 s,  interval = 25 ms,  startDelay = 0.08 s
    * }
@@ -40,6 +41,8 @@
     let opts = {};
     let anchor = null; // {time, beat, bpm}
     let iter = 0;
+    let iterStart = 0; // battito d'inizio del giro corrente
+    let iterLength = 4;
     let idx = 0;
     let nextClick = 0;
     let visual = [];
@@ -62,6 +65,8 @@
       const startBeat = -leadBars * meter;
       anchor = { time: deps.now() + startDelay, beat: startBeat, bpm: opts.bpm };
       iter = 0;
+      iterStart = 0;
+      iterLength = opts.lengthBeats;
       idx = 0;
       clickPos = METRO[opts.metroMode] && opts.meter === 4 ? METRO[opts.metroMode] : null;
       nextClick = startBeat;
@@ -95,12 +100,20 @@
         if (!opts.loop || !events.length) return Infinity;
         iter++;
         idx = 0;
+        iterStart += iterLength;
+        // Giri diversi (ciclo delle quarte, ADR 0021): `next(iter)` dà eventi e durata del giro.
+        if (opts.next) {
+          const n = opts.next(iter);
+          events = n.events.filter((e) => !e.rest).slice().sort((a, b) => a.beat - b.beat);
+          iterLength = n.lengthBeats;
+          if (!events.length) return Infinity;
+        }
         if (opts.tempoAt) {
           const bpm = opts.tempoAt(iter);
-          if (bpm && bpm !== anchor.bpm) pending = { beat: iter * opts.lengthBeats - opts.pickupBeats, bpm };
+          if (bpm && bpm !== anchor.bpm) pending = { beat: iterStart - opts.pickupBeats, bpm };
         }
       }
-      return iter * opts.lengthBeats + events[idx].beat;
+      return iterStart + events[idx].beat;
     }
 
     function applyPending(beat) {

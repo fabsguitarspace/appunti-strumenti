@@ -45,6 +45,9 @@ pulsante **Copia link dell'esercizio** nel pannello Esercizi produce il link del
 | `fret` | `0`–`20` | tasto di partenza, per `position` |
 | `path` | `6-1`–`2-1`: corda di partenza (`6`–`2`) e numero (`1`–`3`) | percorso del volume, per `octave`, come nelle didascalie delle griglie («Corda 6 · 2»); assente o sconosciuto = il primo |
 | `profile` | `balanced`, `horizontal`, `vertical` | distribuzione (`neck`, `strings`, `position`) |
+| `notes` | `core`, `color` | solo Scale (ADR 0021): la linea usa i gradi portanti della scheda, o i portanti più un colore; assente = tutte le note |
+| `color` | `2`–`8` | con `notes=color`: il grado di colore (posizione nella formula, 2 = seconda); non valido o portante = il primo grado di colore |
+| `cycle` | `1` | solo Scale (ADR 0021): ciclo delle quarte, con il loop |
 | `ref` | `root`, `none` | solo Scale (ADR 0021): riferimento sonoro, bordone o nessuno; assente = accordo di riferimento (`chord`), o bordone per le scale senza scheda del volume |
 | `bpm` | `30`–`300` | tempo |
 

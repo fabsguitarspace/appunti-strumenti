@@ -36,6 +36,7 @@
   // Riferimento sonoro (ADR 0021). Senza js/exercises/reference.js (pagina vecchia in cache) lo
   // strumento funziona lo stesso, senza riferimento.
   const REF_MODES = Reference ? Reference.MODES : ['chord', 'root', 'none'];
+  const NOTE_FILTERS = [['all', 'Tutte'], ['core', 'Gradi portanti'], ['color', 'Portanti + un colore']];
   const label = (list, v) => (list.find(([k]) => k === String(v)) || [null, ''])[1];
 
   // ------------------------------------------------------------ Impostazioni
@@ -54,6 +55,11 @@
     // Riferimento sonoro dello strumento Scale (ADR 0021): accordo, bordone o nessuno.
     ref: 'chord',
     volRef: 0.5,
+    // Filtro dei gradi (ADR 0021): tutte le note, gradi portanti, portanti + un grado di colore.
+    notes: 'all',
+    color: null,
+    // Ciclo delle quarte (ADR 0021): a ogni giro del loop la tonica sale di una quarta.
+    cycle: false,
     trainer: { on: false, step: 5, every: 2, max: 160 },
     views: { neck: true, tab: true, degrees: true },
   });
@@ -81,6 +87,9 @@
     out.scope.kind = oneOf(SCOPES, out.scope.kind, base.scope.kind);
     out.bpm = clampBpm(out.bpm);
     out.ref = REF_MODES.includes(out.ref) ? out.ref : base.ref;
+    out.notes = oneOf(NOTE_FILTERS, out.notes, base.notes);
+    out.color = Number.isInteger(out.color) && out.color > 0 ? out.color : null;
+    out.cycle = !!out.cycle;
     return out;
   }
 
@@ -172,7 +181,29 @@
   // ------------------------------------------------------------ Esercizio
 
   function ctx() {
-    return Pool.context(mounted.semis, mounted.rootPc, mounted.patterns, { rootOnce: mounted.rootOnce, atlas: mounted.atlas });
+    return contextOf(mounted);
+  }
+
+  /** Contesto del pool per una tonalità (quella montata o una del ciclo delle quarte). */
+  function contextOf(m) {
+    return Pool.context(m.semis, m.rootPc, m.patterns, { rootOnce: m.rootOnce, atlas: m.atlas, degrees: degreeFilter(m.kinds) });
+  }
+
+  /**
+   * Gradi ammessi dal filtro (ADR 0021): fondamentale e gradi portanti della scheda, più il grado
+   * di colore scelto; null (tutte) senza scheda o con «Tutte».
+   */
+  function degreeFilter(kinds) {
+    if (!kinds || settings.notes === 'all') return null;
+    const core = kinds.map((k, i) => (k === 'root' || k === 'core' ? i : -1)).filter((i) => i >= 0);
+    if (settings.notes === 'core') return core;
+    return [...core, colorDegree(kinds)].sort((a, b) => a - b);
+  }
+
+  /** Grado di colore: quello scelto se non è portante, altrimenti il primo che non lo è. */
+  function colorDegree(kinds) {
+    const free = kinds.map((k, i) => (k === 'other' || k === 'passing' ? i : -1)).filter((i) => i >= 0);
+    return free.includes(settings.color) ? settings.color : free[0];
   }
 
   const hasAtlas = () => !!(mounted && mounted.atlas && mounted.atlas.length);
@@ -183,17 +214,20 @@
   }
 
   function getExercise() {
-    if (!exercise) {
-      const s = { ...settings, scope: { ...settings.scope } };
-      if (s.scope.kind === 'pattern') s.scope.index = Math.min(s.scope.index, mounted.patterns.length - 1);
-      if (s.scope.kind === 'octave' && !hasAtlas()) s.scope = { kind: 'pattern', index: 0 };
-      if (s.scope.kind === 'octave') { s.extension = 'full'; s.startDegree = 0; }
-      s.extension = s.extension === 'full' ? 'full' : Number(s.extension);
-      s.accent = /^\d+$/.test(String(s.accent)) ? Number(s.accent) : s.accent;
-      if (!cfg.start || s.startDegree >= mounted.semis.length) s.startDegree = 0;
-      exercise = cat.build(ctx(), s);
-    }
+    if (!exercise) exercise = buildFor(mounted);
     return exercise;
+  }
+
+  /** Esercizio per una tonalità montata o del ciclo: stesse impostazioni, contesto proprio. */
+  function buildFor(m) {
+    const s = { ...settings, scope: { ...settings.scope } };
+    if (s.scope.kind === 'pattern') s.scope.index = Math.min(s.scope.index, m.patterns.length - 1);
+    if (s.scope.kind === 'octave' && !(m.atlas && m.atlas.length)) s.scope = { kind: 'pattern', index: 0 };
+    if (s.scope.kind === 'octave') { s.extension = 'full'; s.startDegree = 0; }
+    s.extension = s.extension === 'full' ? 'full' : Number(s.extension);
+    s.accent = /^\d+$/.test(String(s.accent)) ? Number(s.accent) : s.accent;
+    if (!cfg.start || s.startDegree >= m.semis.length) s.startDegree = 0;
+    return cat.build(contextOf(m), s);
   }
 
   function labelFor(degree) {
@@ -246,15 +280,47 @@
     if (!mounted) return;
     const ex = getExercise();
     if (!ex.events.length) return;
+    if (cycleOn()) { playCycle(ex); return; }
     transport.start(withReference(ex), 'exercise');
+  }
+
+  /** Ciclo delle quarte attivo: opzione accesa, loop acceso, strumento che lo prevede (Scale). */
+  const cycleOn = () => !!(settings.cycle && settings.loop && mounted && mounted.cycle && Reference);
+
+  let cycleState = null; // { pcs, shown } durante il ciclo delle quarte
+
+  /**
+   * Ciclo delle quarte (ADR 0021, punto 5): dodici esercizi, uno per tonica, con le stesse
+   * impostazioni; il loop li suona uno dopo l'altro senza pause e la pagina passa alla tonica
+   * del giro quando il giro comincia (vedi highlight). Dopo dodici giri si torna all'inizio.
+   */
+  function playCycle(ex) {
+    const pcs = Reference.fourths(mounted.rootPc);
+    const keys = pcs.map((pc, k) => {
+      const m = k === 0 ? mounted : { ...mounted, ...mounted.cycle.at(pc) };
+      const e = k === 0 ? ex : buildFor(m);
+      const full = withReference(e, m);
+      return { events: full.events.map((q) => ({ ...q, cycle: k })), lengthBeats: e.lengthBeats, ok: e.events.length > 0 };
+    });
+    if (!keys.every((k) => k.ok)) {
+      showError('Il ciclo delle quarte non entra nell\'ambito scelto in tutte le tonalità: prova un altro ambito.');
+      return;
+    }
+    transport.start({
+      events: keys[0].events, lengthBeats: keys[0].lengthBeats, pickupBeats: ex.pickupBeats,
+      next: (iter) => keys[iter % 12],
+      midis: keys.flatMap((k) => Events.midisOf(k.events)),
+    }, 'exercise', { cycle: true });
+    // Dopo start: lo stop iniziale del trasporto azzera lo stato (highlight(null)).
+    cycleState = { pcs, shown: 0 };
   }
 
   /**
    * Esercizio con il riferimento sonoro sotto la linea (ADR 0021): gli eventi dell'accordo o del
    * bordone si aggiungono solo per suonare; tablatura, tastiera e gradi restano quelli della linea.
    */
-  function withReference(ex) {
-    const r = mounted.reference;
+  function withReference(ex, m = mounted) {
+    const r = m.reference;
     if (!r || !Reference) return ex;
     const midis = ex.events.flatMap(Events.notesOf).map((n) => n.midi);
     const ref = { mode: settings.ref, chord: r.chord, rootPc: r.rootPc, below: midis.length ? Math.min(...midis) : null };
@@ -296,7 +362,14 @@
   function highlight(ev) {
     document.querySelectorAll('.is-playing').forEach((e) => e.classList.remove('is-playing'));
     current = ev;
+    if (!ev) cycleState = null;
     if (!ev || !mounted) return;
+    // Ciclo delle quarte: al primo evento di un giro la pagina passa alla sua tonica.
+    if (ev.cycle != null && cycleState && ev.cycle !== cycleState.shown) {
+      cycleState.shown = ev.cycle;
+      mounted.cycle.show(cycleState.pcs[ev.cycle]);
+      if (!mounted) return;
+    }
     const c = mounted.container;
     const p = playing();
     const sels = Events.notesOf(ev).map((n) => `.dot[data-s="${n.string}"][data-f="${n.fret}"]`);
@@ -355,7 +428,13 @@
     const canStart = cfg.start && !fixedPath(s.scope.kind) && s.extension !== 'full';
     const startAt = canStart && s.startDegree < mounted.semis.length ? s.startDegree : 0;
     const starts = mounted.degreeLabels.map((_, d) => [String(d), d === 0 ? `Fondamentale (${labelFor(0)})` : labelFor(d)]);
-    return axis('cosa', 'Cosa', `${p.label} · ${label(DIRECTIONS, s.direction)}${fixedPath(s.scope.kind) ? '' : ' · ' + label(EXTENSIONS, s.extension)}${startAt ? ' · da ' + labelFor(startAt) : ''}`,
+    // Filtro dei gradi (ADR 0021): solo per le scale con una scheda del volume.
+    const kinds = mounted.kinds;
+    const filter = kinds ? s.notes : 'all';
+    const colors = kinds ? kinds.map((k, i) => [String(i), labelFor(i), k]).filter(([, , k]) => k === 'other' || k === 'passing') : [];
+    const color = kinds ? colorDegree(kinds) : null;
+    const filterSum = filter === 'core' ? ' · gradi portanti' : filter === 'color' ? ` · portanti + ${labelFor(color)}` : '';
+    return axis('cosa', 'Cosa', `${p.label} · ${label(DIRECTIONS, s.direction)}${fixedPath(s.scope.kind) ? '' : ' · ' + label(EXTENSIONS, s.extension)}${startAt ? ' · da ' + labelFor(startAt) : ''}${filterSum}`,
       select('category', 'Famiglia', cat.CATEGORIES.map((c) => [c.id, c.label]), s.category, (v) => change((st) => {
         st.category = v;
         Object.assign(st, cat.presetDefaults(cat.PRESETS.find((x) => x.category === v).id));
@@ -366,6 +445,12 @@
       segmented('direction', 'Direzione', DIRECTIONS, s.direction, (v) => change((st) => { st.direction = v; })),
       !fixedPath(s.scope.kind) && select('extension', 'Estensione', EXTENSIONS, s.extension, (v) => change((st) => { st.extension = v; })),
       canStart && select('start', 'Partenza da', starts, startAt, (v) => change((st) => { st.startDegree = Number(v); })),
+      kinds && segmented('notes', 'Note', NOTE_FILTERS, filter, (v) => change((st) => { st.notes = v; })),
+      kinds && filter === 'color' && colors.length > 0 && select('color', 'Grado di colore', colors.map(([i, l]) => [i, l]), String(color),
+        (v) => change((st) => { st.color = Number(v); })),
+      kinds && filter !== 'all' && h('p', { class: 'muted small' }, filter === 'core'
+        ? 'La linea suona solo la fondamentale e i gradi portanti della scheda: l\'arpeggio dell\'accordo di riferimento.'
+        : 'Ai gradi portanti si aggiunge un solo grado di colore: ascolta il suo rapporto con l\'accordo.'),
       hint && h('p', { class: 'muted small' }, hint),
     );
   }
@@ -437,6 +522,8 @@
     const refList = [...(refChord ? [['chord', 'Accordo']] : []), ['root', 'Bordone'], ['none', 'Nessuno']];
     const refValue = !refChord && s.ref === 'chord' ? 'root' : s.ref;
     if (r && refValue !== 'none') sum.unshift(refValue === 'chord' ? refChord : 'bordone');
+    const canCycle = !!(mounted && mounted.cycle && Reference);
+    if (canCycle && s.cycle && s.loop) sum.push('ciclo delle quarte');
     if (tr.on && s.loop) sum.push(`trainer +${tr.step}`);
     const num = (id, text, value, min, max, step, onChange) => {
       const input = h('input', { type: 'number', id: 'pr-' + id, 'data-ctl': id, min, max, step, value, inputmode: 'numeric' });
@@ -465,6 +552,8 @@
       h('div', { class: 'field-row' },
         range('volnotes', 'Volume note', s.volNotes, (v) => { settings.volNotes = v; save(); transport.setVolumes({ notes: v }); }),
         range('volclick', 'Volume metronomo', s.volClick, (v) => { settings.volClick = v; save(); transport.setVolumes({ click: v }); })),
+      canCycle && toggle('cycle', 'Ciclo delle quarte (con il loop)', s.cycle, (v) => change((st) => { st.cycle = v; })),
+      canCycle && s.cycle && h('p', { class: 'muted small' }, 'A ogni giro la tonica sale di una quarta (Do, Fa, Si♭ …): dopo dodici giri si torna alla tonica di partenza. La pagina segue la tonica che suona.'),
       toggle('trainer', 'Trainer di velocità (con il loop)', tr.on, (v) => change((st) => { st.trainer.on = v; })),
       tr.on && h('div', { class: 'field-row three' },
         num('tstep', '+BPM', tr.step, 1, 40, 1, (v) => change((st) => { st.trainer.step = v; })),
@@ -670,7 +759,11 @@
    */
   function mount(context) {
     const same = mounted && mounted.key === context.key;
-    if (!same) { stop(); exercise = null; }
+    // Il ciclo delle quarte cambia la tonica mentre suona: stessa scala, la riproduzione continua.
+    const p = playing();
+    const cycling = !!(cycleState && p && p.cycle && mounted && context.item === mounted.item);
+    if (!same && !cycling) { stop(); exercise = null; }
+    if (cycling) exercise = null;
     mounted = context;
     SCOPES = scopesFor(context.patternScope || cfg.patternScope);
     if (same) exercise = null;
